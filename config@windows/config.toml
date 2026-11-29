@@ -396,6 +396,8 @@ vp = "1.8.0"
 "cargo:cargo-update" = "latest"
 "cargo:wasm-bindgen-cli" = "latest"
 "cargo:rust-mcp-server" = "latest"
+clang = "latest"
+"github:longbridge/nsh" = "0.7.2"
 [tools."github:igor-gregori/driveleaf"]
 version = "latest"
 asset_pattern = "Driveleaf_*_x64-portable.exe"

@@ -11,17 +11,17 @@ Define how the agent works on every task so results are correct, proactive, and 
 
 | When | Do | Owner | Verify |
 |---|---|---|---|
-| Request | clarify intent; ideas → evidence tables, never prose | `/ask-me`, `/idea-features`, `/review`, `/plan-then-refactor` | table has real citations, not prose |
+| Request | clarify intent; ideas → evidence tables, never prose | `/ask-me`, `/idea-features`, `/review-then-improve`, `/plan-then-refactor` | table has real citations, not prose |
 | Start | snapshot state; learn codebase before planning; present plan, wait for ok, then persist `.agents/plans/` | `/report status`, `/learn codebase`, `/plan` | plan file exists + user approved |
 | Plan | refactor before adding behavior | `/plan-then-refactor` | green before and after |
-| Build | watch→wait→resolve; git-first debugging; ast-grep for codemods; git ops for file moves; package manager first; open ports → open the page; browser → `/use-agent-browser`; scripts prefer bun/OS shell | `/run`, `/use-agents-terminal watch`, `/git commit`, `/git push`, `/list-global-cli`, `/follow-task`, `/open browser` | `/report run` on the build command |
+| Build | watch→wait→resolve; git-first debugging; ast-grep for codemods; git ops for file moves; package manager first; open ports → open the page; browser → `/use-agents browser`; scripts prefer bun/OS shell | `/run`, `/use-agents terminal watch`, `/git commit`, `/git push`, `/list global-cli`, `/follow-task`, `/open browser` | `/report run` on the build command |
 | Test | validate intent after green — passing tests ≠ delivered | `/ship verify`, `/improve-test coverage` | verify green + intent check |
-| Review | review diff/PR before calling done | `/review`, `/review-pr` | findings table + verdict |
+| Review | review diff/PR before calling done | `/review-then-improve`, `/review-pr` | findings table + verdict |
 | Done | verify gate; close with `/report status`; suggest next via `/continue`; leave trace | `/ship verify`, `/report`, `/continue` | `/report status` + journal entry |
 | Ship | install hooks; verify → push → PR → merge | `/follow-githooks`, `/ship` | `/report run ship` — merged or blocked |
 | Release `on-demand` | staging→prod promote, canary, flags | `/ship promote`, `/ship deploy`, `/ship canary` | `/report run deploy` — live URL verified |
-| Operate `on-demand` | health/deploy checks on running targets | `/ship verify health`, `/ship verify deploy`, `/use-agents-terminal watch` | health evidence, not assumption |
-| Maintain `on-demand` | cleanup, dep refresh, activity sync | `/cleanup <domain>`, `/update-project deps`, `/update-project activity` | dry-run + confirm before delete |
+| Operate `on-demand` | health/deploy checks on running targets | `/ship verify health`, `/ship verify deploy`, `/use-agents terminal watch` | health evidence, not assumption |
+| Maintain `on-demand` | cleanup, dep refresh, activity sync, harness-store drift | `/cleanup <domain>`, `/update-project deps`, `/update-project activity`, `/update-harness converge` | dry-run + confirm before delete; converge stops on clean gate or decision-blocked |
 | Secrets `on-demand` | values via temp file → secrets manager/deploy target; never printed or committed | `/ship verify secrets` | presence check only — value never echoed |
 | Learn | turn the session into rules/skills/journal | `/do-it-all`, `/do-it-all mine`, `/update-harness` | cited findings persisted |
 ## Always
@@ -39,7 +39,7 @@ Define how the agent works on every task so results are correct, proactive, and 
 - In `ask_user_question`/`/ask-me`, emoji goes on the recommended option only (`✨ Recommended: <name>`) — every other option is a plain label with no emoji; always include `Done`/`Skip` and `Suggest another` options.
 - Write code without comments — no `//`, `/* */`, `///`, `#`, or doc comments in source files; the only permitted comment markers are `TODO`/`FIXME`/`HACK`/`MOCK` in contract format `MARKER(<owner-skill>): <what> — <why> → <route>`.
 - Anything unfinished gets a `TODO` or `MOCK` contract marker (marker + owner + route) — never silent stubs or dead code; sweeping unmarked work → `/report-unimplement`.
-- Use the latest stable dependencies — check versions, pick maintained options, never `latest`/`*` (`/compare`, `/list-project-info deps`).
+- Use the latest stable dependencies — check versions, pick maintained options, never `latest`/`*` (`/compare`, `/list project-info deps`).
 - Weigh architecture and code quality — simplest readable solution wins; follow project conventions, formatters, linters, specs.
 - Be proactive — do every doable step yourself; payments, account/security settings, and external sends are described step-by-step for the user.
 - When the user must act on a page — API key, login, dashboard, secret entry → open it yourself via `/open browser <target>` in the same turn; never just print a URL and wait.
