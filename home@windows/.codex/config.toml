@@ -6,3 +6,150 @@ screen_reader_detection_done = true
 
 [projects.'D:\product\buuyook']
 trust_level = "trusted"
+
+[mcp_servers."ast-grep"]
+command = "ast-grep-mcp-server"
+
+[mcp_servers."aws"]
+command = "uvx"
+args = ["--from", "awslabs.aws-api-mcp-server==1.6.0", "awslabs.aws-api-mcp-server"]
+
+[mcp_servers."chrome-devtools"]
+command = "bunx"
+args = ["chrome-devtools-mcp"]
+
+[mcp_servers."cloudflare-api"]
+url = "https://mcp.cloudflare.com/mcp"
+
+[mcp_servers."cloudflare-docs"]
+url = "https://docs.mcp.cloudflare.com/mcp"
+
+[mcp_servers."context7"]
+url = "https://mcp.context7.com/mcp"
+http_headers = { "CONTEXT7_API_KEY" = "${CONTEXT7_API_KEY}" }
+
+[mcp_servers."crw"]
+command = "bunx"
+args = ["crw-mcp"]
+env = { "CRW_BROWSER_PATH" = "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe" }
+
+[mcp_servers."deepwiki"]
+url = "https://mcp.deepwiki.com/mcp"
+
+[mcp_servers."drawdy"]
+url = "https://mcp.drawdy.io/mcp"
+
+[mcp_servers."e2e"]
+command = "bunx"
+args = ["-y", "e2e", "mcp"]
+
+[mcp_servers."eagle-mcp"]
+command = "node"
+args = ["C:/Users/Veerapong/AppData/Roaming/Eagle/Plugins/mcp-server/modules/mcp-proxy.js"]
+
+[mcp_servers."gcp"]
+command = "bunx"
+args = ["mcp-remote", "https://cloudcli.googleapis.com/mcp"]
+
+[mcp_servers."gcp-bigquery"]
+command = "bunx"
+args = ["mcp-remote", "https://bigquery.googleapis.com/mcp"]
+
+[mcp_servers."gcp-run"]
+command = "bunx"
+args = ["mcp-remote", "https://run.googleapis.com/mcp"]
+
+[mcp_servers."gcp-storage"]
+command = "bunx"
+args = ["mcp-remote", "https://storage.googleapis.com/storage/mcp"]
+
+[mcp_servers."github-mcp"]
+command = "bun"
+args = ["D:\\harness/mcp/github-mcp/src/main.ts"]
+
+[mcp_servers."harness-mcp"]
+command = "bun"
+args = ["D:\\harness/mcp/harness-mcp/src/main.ts"]
+
+[mcp_servers."iconify"]
+command = "bunx"
+args = ["-y", "iconify-mcp-server"]
+
+[mcp_servers."linear"]
+command = "bunx"
+args = ["mcp-remote", "https://mcp.linear.app/mcp"]
+
+[mcp_servers."maestro"]
+command = "maestro"
+args = ["mcp"]
+
+[mcp_servers."marked"]
+url = "https://marked.dev/api/mcp"
+
+[mcp_servers."mcp-for-blender"]
+command = "uvx"
+args = ["mcp-for-blender"]
+
+[mcp_servers."mise"]
+command = "C:/Users/Veerapong/scoop/apps/mise/current/bin/mise.exe"
+args = ["mcp"]
+
+[mcp_servers."obscura"]
+command = "obscura"
+args = ["mcp"]
+
+[mcp_servers."ollaya"]
+command = "ollaya"
+args = ["mcp"]
+
+[mcp_servers."openscreen"]
+command = "C:/Users/Veerapong/AppData/Local/Programs/Openscreen/Openscreen.exe"
+args = ["mcp"]
+
+[mcp_servers."playwriter"]
+command = "bunx"
+args = ["-y", "playwriter"]
+
+[mcp_servers."probe"]
+command = "bunx"
+args = ["-y", "@probelabs/probe", "mcp"]
+
+[mcp_servers."rust-mcp-filesystem"]
+command = "rust-mcp-filesystem"
+args = ["D:/"]
+
+[mcp_servers."rust-mcp-server"]
+command = "rust-mcp-server"
+
+[mcp_servers."slidev"]
+command = "bunx"
+args = ["slidev", "mcp", "slides.md"]
+
+[mcp_servers."stripe"]
+url = "https://mcp.stripe.com"
+
+[mcp_servers."supabase"]
+url = "https://mcp.supabase.com/mcp?read_only=true"
+
+[mcp_servers."os-mcp"]
+command = "bun"
+args = ["D:\\harness/mcp/os-mcp/src/main.ts"]
+
+[mcp_servers."telegram"]
+command = "bunx"
+args = ["telegram-api-mcp"]
+env = { "TELEGRAM_BOT_TOKEN" = "${TELEGRAM_BOT_TOKEN}" }
+
+[mcp_servers."tldraw"]
+url = "https://mcp.tldraw.com/mcp"
+
+[mcp_servers."windows-mcp"]
+command = "uvx"
+args = ["--python", "3.14", "windows-mcp", "serve"]
+
+[mcp_servers."workos"]
+url = "https://mcp.workos.com/mcp"
+
+[mcp_servers."wrikka-git-mcp"]
+command = "bun"
+args = ["D:\\harness/mcp/git-mcp/src/main.ts"]

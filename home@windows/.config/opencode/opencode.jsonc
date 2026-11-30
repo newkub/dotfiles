@@ -22,5 +22,311 @@
       "command": ["ccls"],
       "extensions": [".c", ".cpp", ".cc", ".cxx", ".c++", ".h", ".hpp", ".hh", ".hxx", ".h++"]
     }
+  },
+  "mcp": {
+    "ast-grep": {
+      "type": "local",
+      "command": [
+        "ast-grep-mcp-server"
+      ],
+      "enabled": true
+    },
+    "aws": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "awslabs.aws-api-mcp-server==1.6.0",
+        "awslabs.aws-api-mcp-server"
+      ],
+      "enabled": true
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "chrome-devtools-mcp"
+      ],
+      "enabled": true
+    },
+    "cloudflare-api": {
+      "type": "remote",
+      "url": "https://mcp.cloudflare.com/mcp",
+      "enabled": true
+    },
+    "cloudflare-docs": {
+      "type": "remote",
+      "url": "https://docs.mcp.cloudflare.com/mcp",
+      "enabled": true
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true
+    },
+    "crw": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "crw-mcp"
+      ],
+      "enabled": true,
+      "environment": {
+        "CRW_BROWSER_PATH": "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe"
+      }
+    },
+    "deepwiki": {
+      "type": "remote",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "enabled": true
+    },
+    "drawdy": {
+      "type": "remote",
+      "url": "https://mcp.drawdy.io/mcp",
+      "enabled": true
+    },
+    "e2e": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "-y",
+        "e2e",
+        "mcp"
+      ],
+      "enabled": true
+    },
+    "eagle-mcp": {
+      "type": "local",
+      "command": [
+        "node",
+        "C:/Users/Veerapong/AppData/Roaming/Eagle/Plugins/mcp-server/modules/mcp-proxy.js"
+      ],
+      "enabled": true
+    },
+    "gcp": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "mcp-remote",
+        "https://cloudcli.googleapis.com/mcp"
+      ],
+      "enabled": true
+    },
+    "gcp-bigquery": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "mcp-remote",
+        "https://bigquery.googleapis.com/mcp"
+      ],
+      "enabled": true
+    },
+    "gcp-run": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "mcp-remote",
+        "https://run.googleapis.com/mcp"
+      ],
+      "enabled": true
+    },
+    "gcp-storage": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "mcp-remote",
+        "https://storage.googleapis.com/storage/mcp"
+      ],
+      "enabled": true
+    },
+    "github-mcp": {
+      "type": "local",
+      "command": [
+        "bun",
+        "D:\\harness/mcp/github-mcp/src/main.ts"
+      ],
+      "enabled": true
+    },
+    "harness-mcp": {
+      "type": "local",
+      "command": [
+        "bun",
+        "D:\\harness/mcp/harness-mcp/src/main.ts"
+      ],
+      "enabled": true
+    },
+    "iconify": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "-y",
+        "iconify-mcp-server"
+      ],
+      "enabled": true
+    },
+    "linear": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "mcp-remote",
+        "https://mcp.linear.app/mcp"
+      ],
+      "enabled": true
+    },
+    "maestro": {
+      "type": "local",
+      "command": [
+        "maestro",
+        "mcp"
+      ],
+      "enabled": true
+    },
+    "marked": {
+      "type": "remote",
+      "url": "https://marked.dev/api/mcp",
+      "enabled": true
+    },
+    "mcp-for-blender": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "mcp-for-blender"
+      ],
+      "enabled": true
+    },
+    "mise": {
+      "type": "local",
+      "command": [
+        "C:/Users/Veerapong/scoop/apps/mise/current/bin/mise.exe",
+        "mcp"
+      ],
+      "enabled": true
+    },
+    "obscura": {
+      "type": "local",
+      "command": [
+        "obscura",
+        "mcp"
+      ],
+      "enabled": true
+    },
+    "ollaya": {
+      "type": "local",
+      "command": [
+        "ollaya",
+        "mcp"
+      ],
+      "enabled": true
+    },
+    "openscreen": {
+      "type": "local",
+      "command": [
+        "C:/Users/Veerapong/AppData/Local/Programs/Openscreen/Openscreen.exe",
+        "mcp"
+      ],
+      "enabled": true
+    },
+    "playwriter": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "-y",
+        "playwriter"
+      ],
+      "enabled": true
+    },
+    "probe": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "-y",
+        "@probelabs/probe",
+        "mcp"
+      ],
+      "enabled": true
+    },
+    "rust-mcp-filesystem": {
+      "type": "local",
+      "command": [
+        "rust-mcp-filesystem",
+        "D:/"
+      ],
+      "enabled": true
+    },
+    "rust-mcp-server": {
+      "type": "local",
+      "command": [
+        "rust-mcp-server"
+      ],
+      "enabled": true
+    },
+    "slidev": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "slidev",
+        "mcp",
+        "slides.md"
+      ],
+      "enabled": true
+    },
+    "stripe": {
+      "type": "remote",
+      "url": "https://mcp.stripe.com",
+      "enabled": true
+    },
+    "supabase": {
+      "type": "remote",
+      "url": "https://mcp.supabase.com/mcp?read_only=true",
+      "enabled": true
+    },
+    "os-mcp": {
+      "type": "local",
+      "command": [
+        "bun",
+        "D:\\harness/mcp/os-mcp/src/main.ts"
+      ],
+      "enabled": true
+    },
+    "telegram": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "telegram-api-mcp"
+      ],
+      "enabled": true,
+      "environment": {
+        "TELEGRAM_BOT_TOKEN": "${TELEGRAM_BOT_TOKEN}"
+      }
+    },
+    "tldraw": {
+      "type": "remote",
+      "url": "https://mcp.tldraw.com/mcp",
+      "enabled": true
+    },
+    "windows-mcp": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--python",
+        "3.14",
+        "windows-mcp",
+        "serve"
+      ],
+      "enabled": true
+    },
+    "workos": {
+      "type": "remote",
+      "url": "https://mcp.workos.com/mcp",
+      "enabled": true
+    },
+    "wrikka-git-mcp": {
+      "type": "local",
+      "command": [
+        "bun",
+        "D:\\harness/mcp/git-mcp/src/main.ts"
+      ],
+      "enabled": true
+    }
   }
 }
