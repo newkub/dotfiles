@@ -19,30 +19,7 @@
 		"{1ba6fa1b-b171-523e-ba6a-271b3d809f11}",
 		"{61c54bbd-c2c6-5271-96e7-009a87ff44bf}"
 	],
-	"persistedWindowLayouts" :
-	[
-		{
-			"initialPosition" : "-31991,-32000",
-			"initialSize" :
-			{
-				"height" : 784.79998779296875,
-				"width" : 1536
-			},
-			"launchMode" : "maximized",
-			"tabLayout" :
-			[
-				{
-					"action" : "newTab",
-					"commandline" : "%SystemRoot%\\System32\\cmd.exe",
-					"profile" : "{3ad42e7b-e073-5f3e-ac57-1c259ffa86a8}",
-					"sessionId" : "{2e7ea84a-9dcd-4d23-b00e-3dd43c897070}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "Default"
-				}
-			]
-		}
-	],
+	"persistedWindowLayouts" : [],
 	"settingsHash" : "3ad7f2bd0bfd3552-01dd7edc6eed3397",
 	"sshFolderGenerated" : false
 }
