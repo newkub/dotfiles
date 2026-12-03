@@ -33,5 +33,6 @@
   },
   "show_hints": false,
   "theme_auto_detect": "always",
-  "legacy_terminal": true
+  "legacy_terminal": true,
+  "process_model": "daemon"
 }
