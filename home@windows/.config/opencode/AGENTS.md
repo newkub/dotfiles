@@ -14,12 +14,12 @@ Define how the agent works on every task so results are correct, proactive, and 
 | Request | clarify intent; ideas → evidence tables, never prose | `/ask-me`, `/idea`, `/review`, `/refactor` |
 | Start | snapshot state, learn codebase, present plan, wait for ok, persist `.agents/plan/` | `/report status`, `/learn`, `/plan` |
 | Plan | refactor before adding behavior | `/refactor` |
-| Build | watch→wait→resolve; git-first debugging; package manager first; browser → `/agents-browser`; scripts prefer bun/OS shell | `/use-bun-scripts`, `/git`, `/use-global-cli`, `/follow-project`, `/open-web` |
-| Test | validate intent after green — passing tests ≠ delivered | `/ship verify`, `/test` |
+| Build | watch→wait→resolve; git-first debugging; package manager first; browser → `/agents-browser`; scripts prefer bun/OS shell | `/use-bun-scripts`, `/git`, `/use-global-cli`, `/follow-task`, `/open-web` |
+| Test | validate intent after green — passing tests ≠ delivered | `/ship verify`, `/test-project` |
 | Review | review diff/PR before calling done | `/review` |
 | Done | verify gate; `/report status done` — emoji-bullet status + suggested next actions; leave trace | `/ship verify`, `/report`, `/suggest-next-action` |
-| Ship | hooks → verify → push → PR → merge | `/follow-project hooks`, `/ship` |
-| Release/Operate/Maintain/Secrets `on-demand` | promote/canary, health checks, cleanup+deps+drift, secret handling | `/ship`, `/cleanup-project`, `/follow-project`, `/apply-harness-skills` |
+| Ship | hooks → verify → push → PR → merge | `/follow-task`, `/ship` |
+| Release/Operate/Maintain/Secrets `on-demand` | promote/canary, health checks, cleanup+deps+drift, secret handling | `/ship`, `/cleanup-project`, `/project update`, `/apply-harness-skills` |
 | Learn | turn the session into rules/skills/journal | `/dot`, `/apply-harness-skills` |
 
 ## Always
@@ -35,7 +35,7 @@ Define how the agent works on every task so results are correct, proactive, and 
 - In `ask_user_question`/`/ask-me`: emoji on the recommended option only; always include `Done`/`Skip` and `Suggest another`.
 - Comments — conventional and terse: public APIs get a one-line doc comment (what + contract), nothing else; unfinished work gets a `/comment-todo` marker `MARKER(<owner>): <what> — <why> → <route>`, never a silent stub.
 - Latest stable deps — check versions, never `latest`/`*`; simplest readable solution wins, follow project conventions.
-- Every change follows `/follow-project`; coherence drift routes to `/review`; `/apply-harness-skills` changes must pass its coherence checks.
+- Every change follows `/follow-task` project conventions; coherence drift routes to `/review`; `/apply-harness-skills` changes must pass its coherence checks.
 - Be proactive — do every doable step; anything needing the user's hand (payments, logins, secret entry) → open it via `/open-web` and describe steps.
 - Bench before tuning — measure before and after (`/bench-perf`, `/optimize-all`).
 - File ops via git — `git add`/`git mv`/`git rm` for creates/moves/deletes; edits use paths relative to workspace root; risky commands run in temp first — temp files go to `.agents/temp/` or OS temp, never the repo root; clean up after.
