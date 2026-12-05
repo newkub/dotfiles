@@ -18,7 +18,8 @@
 		"{01cfc039-6a5f-5e6e-a5b9-6d3e20cbcdb2}",
 		"{1ba6fa1b-b171-523e-ba6a-271b3d809f11}",
 		"{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
-		"{38b83026-9604-52f6-aba1-1e85d554ae52}"
+		"{38b83026-9604-52f6-aba1-1e85d554ae52}",
+		"{ae88ff30-40f9-5e4a-8662-3842bb586ed1}"
 	],
 	"persistedWindowLayouts" :
 	[
@@ -36,7 +37,7 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{d6787ecd-16b8-47a6-a236-3ccde2a2dca9}",
+					"sessionId" : "{c63e82ed-6729-40b3-8733-eaec13997dc7}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
@@ -45,7 +46,7 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{c370dc1c-37b3-4cc8-bc42-594aef4bf1ef}",
+					"sessionId" : "{cdd280e0-de4b-41e9-ab88-0bb15c71914a}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
@@ -54,26 +55,36 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{5e2c2854-b79d-424e-9877-4a39c6a55192}",
+					"sessionId" : "{4e0bf5bf-32f2-4384-9652-c23bf198ba10}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
 				},
 				{
-					"action" : "renameTab",
-					"title" : "PowerShell"
+					"action" : "newTab",
+					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
+					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
+					"sessionId" : "{86d32a64-1704-4d8a-81b3-f89d15d60cf4}",
+					"startingDirectory" : "D:\\",
+					"suppressApplicationTitle" : false,
+					"tabTitle" : "PowerShell"
 				},
 				{
-					"action" : "focusPane",
-					"id" : 0
+					"action" : "newTab",
+					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
+					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
+					"sessionId" : "{1177a781-bd85-410e-bd20-49591a65c333}",
+					"startingDirectory" : "D:\\",
+					"suppressApplicationTitle" : false,
+					"tabTitle" : "PowerShell"
 				},
 				{
 					"action" : "switchToTab",
-					"index" : 0
+					"index" : 3
 				}
 			]
 		}
 	],
-	"settingsHash" : "5ba0a442660b0e25-01dd826c800445cf",
+	"settingsHash" : "d8eab3857671d839-01dd847fe1882615",
 	"sshFolderGenerated" : false
 }
