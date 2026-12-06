@@ -24,7 +24,7 @@
 	"persistedWindowLayouts" :
 	[
 		{
-			"initialPosition" : "-31991,-32000",
+			"initialPosition" : "0,-9",
 			"initialSize" :
 			{
 				"height" : 784.79998779296875,
@@ -37,7 +37,7 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{c63e82ed-6729-40b3-8733-eaec13997dc7}",
+					"sessionId" : "{ee539fb4-f307-4a43-9170-5daf0f2ff0b4}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
@@ -46,7 +46,7 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{cdd280e0-de4b-41e9-ab88-0bb15c71914a}",
+					"sessionId" : "{a5560a68-d133-41da-997a-6633ea983e0c}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
@@ -55,7 +55,7 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{4e0bf5bf-32f2-4384-9652-c23bf198ba10}",
+					"sessionId" : "{56c595af-e631-42ce-9e05-a288c243596d}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
@@ -64,44 +64,10 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{86d32a64-1704-4d8a-81b3-f89d15d60cf4}",
+					"sessionId" : "{716bfcbf-f3f6-4b28-97d8-ddb119e601d1}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
-				},
-				{
-					"action" : "newTab",
-					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
-					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{1177a781-bd85-410e-bd20-49591a65c333}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "PowerShell"
-				},
-				{
-					"action" : "switchToTab",
-					"index" : 3
-				}
-			]
-		},
-		{
-			"initialPosition" : "-31991,-32000",
-			"initialSize" :
-			{
-				"height" : 784.79998779296875,
-				"width" : 1536
-			},
-			"launchMode" : "maximized",
-			"tabLayout" :
-			[
-				{
-					"action" : "newTab",
-					"commandline" : "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE\" -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\Veerapong\\.config\\mise\\scripts\\dotfiles-daily-backup.ps1\"",
-					"profile" : "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
-					"sessionId" : "{17f525ba-2ec5-4703-9e5e-ba3f20757cc1}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE"
 				}
 			]
 		}
