@@ -37,7 +37,7 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{1509e865-a323-43ea-a8ce-4cbdb4be6c1e}",
+					"sessionId" : "{16c9c08f-b0b8-47cd-a224-6d816ca748d6}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
@@ -46,32 +46,10 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{d20980cf-154f-4c88-b427-188b95c025d0}",
+					"sessionId" : "{12352300-37ca-4409-b85e-49e68a1b9418}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
-				},
-				{
-					"action" : "newTab",
-					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
-					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{8a893398-b2dc-476c-bff0-3c31c0742f0b}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "PowerShell"
-				},
-				{
-					"action" : "newTab",
-					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
-					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{b13bd787-8114-4703-91df-67d07c0eb9ea}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "PowerShell"
-				},
-				{
-					"action" : "switchToTab",
-					"index" : 1
 				}
 			]
 		}

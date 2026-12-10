@@ -26,13 +26,13 @@ Define how the agent works on every task so results are correct, proactive, and 
 
 - Verify before claiming done — run the real check, show evidence, never fabricate.
 - Plan before building — non-trivial work starts with `/plan` + ask-me gate unless the user says skip; trivial fixes go direct but say so.
-- Never end on your own — close with `/report status done` (emoji-bullet status + `/suggest-next-action` picks), then `/ask-me` until the user picks Done.
+- Never end on your own — every task closes through `/ask-me` or `/suggest-next-action`; close with `/report status done` (emoji-bullet status + `/suggest-next-action` picks), then `/ask-me` until the user picks Done.
 - Ask with options, not open questions — decisions go through `/ask-me` with a recommendation; destructive/shared-state/irreversible actions need explicit confirm.
 - Change-making invocations (`/idea`, `/optimize-all`, `/improve`, `/refactor`, `/ship`) always gate mutations through `/ask-me`.
 - Validate before ideation — `/idea` checks the target resolves and the request is really an ideas request before emitting a table.
 - List requests → Markdown table, one row per item; answer before acting — questions get a reply first, never silent work.
 - Reply shape — completion/change reports default to bullets (`- did X — evidence`), not tables; tables only when the data is genuinely tabular (lists, comparisons, inventories) or the user asks for one.
-- In `ask_user_question`/`/ask-me`: emoji on the recommended option only; always include `Done`/`Skip` and `Suggest another`.
+- In `ask_user_question`/`/ask-me`/`/suggest-next-action`: emoji on the recommended option only; always include `Done`/`Skip` and `Suggest another`; `/suggest-next-action` emits the same prompt format — numbered options the user picks directly, never open-ended bullets.
 - Comments — conventional and terse: public APIs get a one-line doc comment (what + contract), nothing else; unfinished work gets a `/comment-todo` marker `MARKER(<owner>): <what> — <why> → <route>`, never a silent stub.
 - Latest stable deps — check versions, never `latest`/`*`; simplest readable solution wins, follow project conventions.
 - Every change follows `/follow-task` project conventions; coherence drift routes to `/review`; `/apply-harness-skills` changes must pass its coherence checks.
