@@ -24,7 +24,7 @@
 	"persistedWindowLayouts" :
 	[
 		{
-			"initialPosition" : "0,-9",
+			"initialPosition" : "-31991,-32000",
 			"initialSize" :
 			{
 				"height" : 784.79998779296875,
@@ -37,16 +37,7 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{16c9c08f-b0b8-47cd-a224-6d816ca748d6}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "PowerShell"
-				},
-				{
-					"action" : "newTab",
-					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
-					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{12352300-37ca-4409-b85e-49e68a1b9418}",
+					"sessionId" : "{bfd3bb5e-8846-44c6-b809-4b05ff4a47ea}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
