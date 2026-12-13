@@ -162,43 +162,43 @@ Every `mise dot` subcommand and flag — one row per option.
 
 | API | Option | Description |
 |---|---|---|
-| `status` (`ls`) | — | state of `[dotfiles]` entries + history sections |
+| `status` (`ls`) | `status` | state of `[dotfiles]` entries + history sections |
 | | `-v, --verbose` | list every entry, not just ones needing attention |
 | | `-J, --json` | JSON output (`files`, `edits`, `history`) |
 | | `--missing` | exit 1 when any dotfile isn't in its desired state |
 | | `--truncate` / `--no-truncate` (default `true`) | truncate long output to terminal width |
-| `save` | — | checkpoint tracked files now |
+| `save` | `save` | checkpoint tracked files now |
 | | `-d, --description <TEXT>` | description recorded on the checkpoint |
 | | `--trigger <TRIGGER>` (default `save`) | record as save/agent/update checkpoint |
 | | `--task <ID>` | task ID recorded with the checkpoint |
 | | `--label <LABEL>` | label to find the checkpoint by later |
 | | `--best-effort` | warn instead of failing when the checkpoint can't be written |
 | | `--re-encrypt` | re-encrypt saved encrypted files to current recipients |
-| `sync` | — | push checkpoints + fetch incoming |
+| `sync` | `sync` | push checkpoints + fetch incoming |
 | | `--fetch-only` | fetch without pushing |
 | | `--allow-plaintext-history` | allow pushing older unencrypted/secret-looking versions |
 | | `--best-effort` | warn instead of failing when origin is unreachable |
-| `pull` | — | write fetched changes to tracked files |
+| `pull` | `pull` | write fetched changes to tracked files |
 | | `-n, --dry-run` | show the plan without changing anything |
 | | `-y, --yes` | accepted for compatibility; pull skips confirmation |
 | | `--take-remote <PATH>` | resolve a conflict with the origin's version |
 | | `--keep-local <PATH>` | resolve a conflict keeping this machine's version |
 | | `--take-remote-all` | resolve every remaining conflict with origin's version |
-| `conflicts` | — | compare both sides of a sync conflict |
+| `conflicts` | `conflicts` | compare both sides of a sync conflict |
 | | `--difftool` | open the comparison in Git's configured diff/merge tool |
 | | `--tool <TOOL>` | use this Git diff tool instead of the configured default |
-| `history` | — | browse saved versions |
+| `history` | `history` | browse saved versions |
 | | `-J, --json` | JSON output |
 | | `-n, --limit <LIMIT>` (default `20`) | max checkpoints shown, 0 = all |
 | | `--path <PATH>` | only checkpoints where this path changed |
 | | `--trigger <TRIGGER>` | only checkpoints with this trigger |
-| `rollback [PATH]…` | — | return files to their most recent differing saved version |
+| `rollback` | `rollback [PATH]…` | return files to their most recent differing saved version |
 | | `--to <REF>` | checkpoint source: numeric ID, `latest`, `latest~N`, `commit:<sha>` |
 | | `--all` | with `--to`, restore everything the checkpoint covers |
 | | `-n, --dry-run` | show the plan without changing anything |
 | | `-y, --yes` | apply without prompting |
 | | `--force` | replace a path whose type changed (file, symlink, dir) |
-| `track <path>` | — | track a file/dir in place; stays put, mise checkpoints it |
+| `track` | `track <path>` | track a file/dir in place; stays put, mise checkpoints it |
 | | `--os <OS>` | variant for this platform (macos, linux, linux/arm64) |
 | | `--profile <PROFILE>` | variant for this config environment (`MISE_ENV`/`-E`) |
 | | `--local` | keep the file's history on this machine only |
@@ -207,13 +207,13 @@ Every `mise dot` subcommand and flag — one row per option.
 | | `--encrypt` | encrypt contents before saving (needs `[history.encryption] recipients`) |
 | | `--allow-plaintext` | save a credential-named file in plaintext |
 | | `-n, --dry-run` | show what each path expands to before tracking |
-| `origin` | — | show/connect/disconnect the origin repo |
+| `origin` | `origin` | show/connect/disconnect the origin repo |
 | | `--remove` | disconnect by removing `[history.origin]`; local history stays |
-| `paths` | — | list tracked paths and how they are saved |
+| `paths` | `paths` | list tracked paths and how they are saved |
 | | `-J, --json` | JSON output |
 | | `--preview <PATH>` | list files tracking this path would save |
 | | `--noisy` | list paths the watcher saves less often |
-| `files` | — | list a directory's files and tracking state |
+| `files` | `files` | list a directory's files and tracking state |
 | | `-r, --recursive` | list files in subdirectories too |
 | | `--tracked` / `--untracked` | only tracked / only untracked rows |
 | | `-J, --json` | JSON output |
