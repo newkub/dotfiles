@@ -14,8 +14,8 @@ What this repo is and who it's for — personal dotfiles synced across machines.
 
 | Dimension | Detail |
 |---|---|
-| Goal | keep personal dotfiles consistent across Windows and WSL machines |
 | What | dotfiles managed by mise's track mode (`mise dot` / `mise dotfiles`) |
+| Goal | keep personal dotfiles consistent across Windows and WSL machines |
 | Why | edits stay in place, checkpoints sync through a secret-scanned gate |
 | When | on any machine that declares the `[dotfiles]` table |
 | For | the owner, across Windows (`Veerapong`, Windows 11) and WSL (`ArchLinux`) |
