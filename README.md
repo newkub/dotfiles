@@ -5,7 +5,15 @@ Personal dotfiles tracked in place by [mise](https://mise.jdx.dev) `[dotfiles]`
 are; mise saves checkpoints into a local bare repo and syncs them to this
 repository.
 
+[Usage](#usage) · [Configuration](#configuration) · [API References](#api-references) · [Development](#development)
+
+## Contents
+
+- [Introduction](#introduction) · [Features](#features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Usage](#usage) · [Configuration](#configuration) · [For Agents](#for-agents) · [API References](#api-references) · [Resources](#resources) · [Development](#development) · [License](#license)
+
 ## Introduction
+
+What this repo is and who it's for — personal dotfiles synced across machines.
 
 Dotfiles managed by mise's track mode: every tracked file keeps its real path on
 each machine, edits are checkpointed automatically, and a secret-scanning gate
@@ -17,6 +25,8 @@ Two machines share the repo — Windows (`Veerapong`, Windows 11) and WSL
 
 ## Features
 
+What mise track mode gives this setup — one row per capability.
+
 | Feature | Description | Concept | Principle |
 |---|---|---|---|
 | Track in place | files stay at real paths; mise snapshots them into history | checkpoint history | no symlinks, no deploy step |
@@ -26,6 +36,8 @@ Two machines share the repo — Windows (`Veerapong`, Windows 11) and WSL
 | Synced skills | agent skills under `~/.config/agents/skills/` travel with the dotfiles | config-as-content | consistent agent setup per machine |
 
 ## How it Works
+
+The sync pipeline — edit → checkpoint → gated push → pull on the other machine.
 
 ```text
 edit live file (~/.bashrc, ~/.config/*, ...)
@@ -45,6 +57,8 @@ the gate — do not use them.
 
 ## Get Started
 
+Prereqs, install, and the first commands that prove sync works.
+
 ```bash
 # prerequisites — mise >= the version that ships `mise dot`; verify with `mise --version`
 mise install
@@ -52,12 +66,14 @@ mise install
 # this repo is the sync target — machines pull through mise, not git clone
 git clone git@github.com:newkub/dotfiles.git && cd dotfiles   # optional: browse snapshots
 
-# per machine, once — declare tracked entries + origin (see ## Configuration)
+# per machine, once — declare tracked entries + origin (see [Configuration](#configuration))
 mise dot sync            # pull incoming checkpoints from the other machine
 mise bootstrap services apply   # start the history watcher
 ```
 
 ## Usage
+
+Day-to-day commands — `mise dot` surface and repo-local mise tasks.
 
 ### mise dot
 
@@ -82,6 +98,8 @@ mise dot track <path>  # start tracking a new file/dir in place
 | Program restore | `mise run restore-programs` — reinstall from inventories |
 
 ## Configuration
+
+Per-machine `[dotfiles]` declarations, origin repo, watcher service, secret rules.
 
 Each machine declares its own `[dotfiles]` table in
 `~/.config/mise/config.toml`, scoped with an OS variant so Windows and WSL keep
@@ -123,6 +141,8 @@ or keep them untracked. The audit procedure lives in the synced
 
 ## For Agents
 
+Agent-facing contract — repo agreements and the synced skills that travel with it.
+
 - [AGENTS.md](AGENTS.md) — working agreements for this repo (never commit secrets,
   per-OS overrides, README accuracy)
 - [home@windows/.config/agents/skills/](home@windows/.config/agents/skills/) — synced agent skills that travel with
@@ -135,6 +155,8 @@ or keep them untracked. The audit procedure lives in the synced
 | `apply-to-computer` | pull incoming changes, resolve conflicts, verify, rollback |
 
 ## API References
+
+Every `mise dot` subcommand and flag — one row per option.
 
 ### CLI — `mise dot`
 
@@ -203,12 +225,16 @@ machine's local-only (`track-local`) history, which is never shared.
 
 ## Resources
 
+External docs and repo files worth knowing.
+
 - <https://mise.jdx.dev/dotfiles.html> — `[dotfiles]` entry modes and variants
 - <https://mise.jdx.dev/dotfiles/history.html> — checkpoint history and sync
 - [AGENTS.md](AGENTS.md) — repo working agreements
 - [mise.toml](mise.toml) — repo-local task definitions (`sync`/`status`/`export`/`restore`)
 
 ## Development
+
+Contributing to this repo — clone, install, repo-local tasks, layout.
 
 ```bash
 git clone git@github.com:newkub/dotfiles.git && cd dotfiles
@@ -229,5 +255,7 @@ Repo layout: [home@windows/](home@windows/) + [home@linux/](home@linux/) mirror 
 shared enrollment where each path lists every OS variant that claimed it).
 
 ## License
+
+All rights reserved — personal config, not open source.
 
 Private — all rights reserved.
