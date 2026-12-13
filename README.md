@@ -38,6 +38,11 @@ edit live file (~/.bashrc, ~/.config/*, ...)
 `config.local.toml` (machine-local origin declaration) is always omitted from
 capture.
 
+`mise run dotfiles:sync` is the only approved way to push — it runs
+`gitleaks git` over `origin/main..HEAD` in the local history repo and aborts
+before `mise dot sync` when it finds a leak. Bare `mise dot sync`/`push` skips
+the gate — do not use them.
+
 ## Get Started
 
 ```bash
@@ -76,18 +81,6 @@ mise dot track <path>  # start tracking a new file/dir in place
 | Program export | `mise run program-export` — inventories into `~/.config/machine` |
 | Program restore | `mise run restore-programs` — reinstall from inventories |
 
-## Secret gate
-
-`mise run dotfiles:sync` is the only approved way to push. It runs
-`gitleaks git` over `origin/main..HEAD` in the local history repo and aborts
-before `mise dot sync` when it finds a leak. Bare `mise dot sync`/`push` skips
-the gate — do not use them.
-
-Never track secrets (`*.env`, `auth.json`, `credentials*`, `secrets.json`,
-`hosts.yml` with tokens, `.git-credentials`, `*.pem`, `*.key`) — use `exclude`
-or keep them untracked. The audit procedure lives in the synced
-[check-config](home@windows/.config/agents/skills/check-config/SKILL.md) skill.
-
 ## Configuration
 
 Each machine declares its own `[dotfiles]` table in
@@ -122,6 +115,11 @@ builtin = "history-watch"
 Apply once per machine with `mise bootstrap services apply` (Windows scheduled
 task / Linux systemd user service). If the watcher is disabled, run
 `mise dot save` manually before `mise run dotfiles:sync` or `mise run sync`.
+
+Never track secrets (`*.env`, `auth.json`, `credentials*`, `secrets.json`,
+`hosts.yml` with tokens, `.git-credentials`, `*.pem`, `*.key`) — use `exclude`
+or keep them untracked. The audit procedure lives in the synced
+[check-config](home@windows/.config/agents/skills/check-config/SKILL.md) skill.
 
 ## For Agents
 
