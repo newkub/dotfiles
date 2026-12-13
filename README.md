@@ -86,7 +86,7 @@ the gate — do not use them.
 Never track secrets (`*.env`, `auth.json`, `credentials*`, `secrets.json`,
 `hosts.yml` with tokens, `.git-credentials`, `*.pem`, `*.key`) — use `exclude`
 or keep them untracked. The audit procedure lives in the synced
-`check-config` skill.
+[check-config](home@windows/.config/agents/skills/check-config/SKILL.md) skill.
 
 ## Configuration
 
@@ -123,31 +123,11 @@ Apply once per machine with `mise bootstrap services apply` (Windows scheduled
 task / Linux systemd user service). If the watcher is disabled, run
 `mise dot save` manually before `mise run dotfiles:sync` or `mise run sync`.
 
-## Development
-
-```bash
-git clone git@github.com:newkub/dotfiles.git && cd dotfiles
-mise install
-mise run status        # repo-local convenience task → `mise dotfiles status`
-```
-
-| Task | Command |
-|---|---|
-| Sync | `mise run sync` — checkpoint + secret scan + push |
-| Status | `mise run status` / `mise run dotfiles-status` |
-| Export | `mise run export` — program inventories |
-| Restore | `mise run restore` — reinstall programs |
-
-Repo layout: `home@windows/` + `home@linux/` mirror `$HOME` per OS,
-`config@windows/` + `config@linux/` hold per-OS `~/.config/mise` contents,
-`.mise-history/` holds mise metadata (`format.toml`, `manifest.json` — the
-shared enrollment where each path lists every OS variant that claimed it).
-
 ## For Agents
 
-- `AGENTS.md` — working agreements for this repo (never commit secrets,
+- [AGENTS.md](AGENTS.md) — working agreements for this repo (never commit secrets,
   per-OS overrides, README accuracy)
-- `home@windows/.config/agents/skills/` — synced agent skills that travel with
+- [home@windows/.config/agents/skills/](home@windows/.config/agents/skills/) — synced agent skills that travel with
   the dotfiles:
 
 | Skill | Purpose |
@@ -181,8 +161,28 @@ Deploy-mode subcommands (`add`, `apply`, `diff`, `unapply`, `edit`, `capture`,
 
 - <https://mise.jdx.dev/dotfiles.html> — `[dotfiles]` entry modes and variants
 - <https://mise.jdx.dev/dotfiles/history.html> — checkpoint history and sync
-- `AGENTS.md` — repo working agreements
-- `mise.toml` — repo-local task definitions (`sync`/`status`/`export`/`restore`)
+- [AGENTS.md](AGENTS.md) — repo working agreements
+- [mise.toml](mise.toml) — repo-local task definitions (`sync`/`status`/`export`/`restore`)
+
+## Development
+
+```bash
+git clone git@github.com:newkub/dotfiles.git && cd dotfiles
+mise install
+mise run status        # repo-local convenience task → `mise dotfiles status`
+```
+
+| Task | Command |
+|---|---|
+| Sync | `mise run sync` — checkpoint + secret scan + push |
+| Status | `mise run status` / `mise run dotfiles-status` |
+| Export | `mise run export` — program inventories |
+| Restore | `mise run restore` — reinstall programs |
+
+Repo layout: [home@windows/](home@windows/) + [home@linux/](home@linux/) mirror `$HOME` per OS,
+[config@windows/](config@windows/) + [config@linux/](config@linux/) hold per-OS `~/.config/mise` contents,
+[.mise-history/](.mise-history/) holds mise metadata (`format.toml`, `manifest.json` — the
+shared enrollment where each path lists every OS variant that claimed it).
 
 ## License
 
