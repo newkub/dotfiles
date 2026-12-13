@@ -46,7 +46,7 @@ What mise track mode gives this setup — one row per capability.
 | Track in place | files stay at real paths; mise snapshots them into history | `mise dot status` / `mise dot save` |
 | Per-OS variants | same repo path, separate content streams per OS | `[dotfiles]` `variants` in `~/.config/mise/config.toml` |
 | Secret gate | `gitleaks git` scans pending checkpoints before every push | `mise run sync` — aborts on leaks |
-| Auto capture | history watcher checkpoints edits without manual saves | `mise bootstrap services apply` once per machine |
+| Auto capture | history watcher (Linux) checkpoints edits without manual saves | `mise bootstrap services apply` on Linux |
 | Synced skills | agent skills under `~/.config/agents/skills/` travel with the dotfiles | edit in `home@windows/.config/agents/skills/` → `mise dot save` |
 
 ## How it Works
@@ -88,7 +88,7 @@ Prereqs and install — everything after that lives in [Usage](#usage).
 
 ```bash
 mise install   # toolchains declared in mise.toml
-mise bootstrap services apply   # start the history watcher (once per machine)
+mise bootstrap services apply   # apply declared bootstrap services (Linux watcher)
 ```
 
 ## Usage
@@ -146,16 +146,18 @@ url = "git@github.com:newkub/dotfiles.git"   # Windows (SSH)
 branch = "main"
 ```
 
-The history watcher runs as a bootstrap service on both machines:
+The history watcher is declared as a bootstrap service for the Linux variant
+(`config@linux/config.toml`); Windows declares none — `mise run sync` saves
+manually before the gated push:
 
 ```toml
 [bootstrap.services.mise-history]
 builtin = "history-watch"
 ```
 
-Apply once per machine with `mise bootstrap services apply` (Windows scheduled
-task / Linux systemd user service). If the watcher is disabled, run
-`mise dot save` manually before `mise run dotfiles:sync` or `mise run sync`.
+Apply on Linux with `mise bootstrap services apply` (systemd user service).
+With no watcher — Windows, or Linux before apply — run `mise dot save` manually
+before `mise run dotfiles:sync`; `mise run sync` already does.
 
 Never track secrets (`*.env`, `auth.json`, `credentials*`, `secrets.json`,
 `hosts.yml` with tokens, `.git-credentials`, `*.pem`, `*.key`) — use `exclude`
@@ -182,7 +184,7 @@ Health of the sync surfaces this repo runs on — one row per real surface.
 |---|---|---|---|
 | Secret gate | 🟢 wired | 2026-12-13 | `gitleaks git` in [`mise run sync`](mise.toml) before every push |
 | Sync | 🟢 live | 2026-12-13 | [`mise dot sync`](#usage) pushes checkpoints to origin |
-| Watcher | 🟢 declared | 2026-12-13 | `[bootstrap.services.mise-history]` — apply per machine |
+| Watcher | 🟡 linux only | 2026-12-13 | declared in `config@linux`; not running on Windows — last capture 2026-11-11 |
 | Machines | 🟢 2/2 | 2026-12-13 | Windows + WSL `[dotfiles]` variants declared |
 
 ## For Agents
