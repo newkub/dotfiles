@@ -36,32 +36,12 @@ What mise track mode gives this setup — one row per capability.
 The sync pipeline — edit → checkpoint → gated push → pull on the other machine.
 
 ```text
- edit live file (~/.bashrc, ~/.config/*, ...)
-        │
-        ▼
- ┌──────────────────┐   checkpoint   ┌────────────────────┐
- │ tracked file     │ ─────────────▶ │ local bare repo    │
- │ real path,       │ watcher /      │ .mise-history/     │
- │ never moved      │ `dot save`     │                    │
- └──────────────────┘                └─────────┬──────────┘
-                                               │
-                                   mise run dotfiles:sync
-                                               │
-                                               ▼
-                                        ┌─────────────┐
-                                        │  gitleaks    │  scan origin/main..HEAD
-                                        └──────┬──────┘
-                            leak → abort       │ pass
-                                               ▼
-                                        ┌─────────────┐   push   ┌─────────────────┐
-                                        │ mise dot    │ ──────▶ │ github.com/     │
-                                        │ sync        │         │ newkub/dotfiles │
-                                        └─────────────┘         └────────┬────────┘
-                                                                         │ fetch
-                                                                         ▼
-                                                          other machine:
-                                                          `mise dot pull`
-                                                          → tracked files
+ edit file → checkpoint → gitleaks → push → pull → apply
+ (in place)  .mise-history  gate      sync   dot   files
+     │            │           │        │      │      │
+     ▼            ▼           ▼        ▼      ▼      ▼
+ ~/.bashrc   bare repo    origin/   dotfiles other  tracked
+ ~/.config/*            main..HEAD  .git    PC     files
 ```
 
 `mode = "track"` records history only — it does not deploy or symlink files.
