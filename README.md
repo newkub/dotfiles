@@ -5,7 +5,7 @@ Personal dotfiles tracked in place by [mise](https://mise.jdx.dev) `[dotfiles]`
 are; mise saves checkpoints into a local bare repo and syncs them to this
 repository.
 
-[Introduction](#introduction) · [Status](#status) · [Key Features](#key-features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Verify](#verify) · [Usage](#usage) · [mise dot](#mise-dot) · [mise tasks](#mise-tasks) · [Configuration](#configuration) · [For Agents](#for-agents) · [API References](#api-references) · [CLI — mise dot](#cli-mise-dot) · [Resources](#resources) · [Development](#development) · [License](#license)
+[Introduction](#introduction) · [Status](#status) · [Key Features](#key-features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Usage](#usage) · [mise dot](#mise-dot) · [mise tasks](#mise-tasks) · [Configuration](#configuration) · [For Agents](#for-agents) · [API References](#api-references) · [CLI — mise dot](#cli-mise-dot) · [Resources](#resources) · [Development](#development) · [License](#license)
 
 ## Introduction
 <!-- scope: both -->
@@ -88,20 +88,6 @@ Prereqs, install, and the first commands that prove sync works.
 ```bash
 mise install   # toolchains declared in mise.toml
 mise bootstrap services apply   # start the history watcher (once per machine)
-```
-
-This repo is the sync target — machines pull through `mise dot sync`, not
-`git clone`. Cloning is optional, for browsing snapshots:
-
-```bash
-git clone git@github.com:newkub/dotfiles.git && cd dotfiles
-```
-
-### Verify
-
-```bash
-mise dot status        # expected: tracked entries listed, no missing state
-mise dot sync          # pull incoming checkpoints from the other machine
 ```
 
 ## Usage
