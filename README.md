@@ -204,7 +204,7 @@ Agent-facing contract — repo agreements and the synced skills that travel with
 ## API References
 <!-- scope: both -->
 
-Every `mise dot` subcommand and flag — one row per option.
+The `mise dot` surface this repo uses — one row per option.
 
 ### CLI — `mise dot`
 
@@ -222,6 +222,8 @@ Every `mise dot` subcommand and flag — one row per option.
 | | `--label <LABEL>` | label to find the checkpoint by later |
 | | `--best-effort` | warn instead of failing when the checkpoint can't be written |
 | | `--re-encrypt` | re-encrypt saved encrypted files to current recipients |
+| `capture <-- CMD>` | `--` | run a command, checkpoint tracked files before and after |
+| | `--label <LABEL>` | describe this operation in history |
 | `sync` | `--` | push checkpoints + fetch incoming |
 | | `--fetch-only` | fetch without pushing |
 | | `--allow-plaintext-history` | allow pushing older unencrypted/secret-looking versions |
@@ -246,6 +248,9 @@ Every `mise dot` subcommand and flag — one row per option.
 | | `-n, --dry-run` | show the plan without changing anything |
 | | `-y, --yes` | apply without prompting |
 | | `--force` | replace a path whose type changed (file, symlink, dir) |
+| `undo [REF]` | `--` | reverse the tracked-file changes from an operation |
+| | `-n, --dry-run` | show the plan without changing anything |
+| | `-y, --yes` | apply without prompting |
 | `track <path>` | `--` | track a file/dir in place; stays put, mise checkpoints it |
 | | `--os <OS>` | variant for this platform (macos, linux, linux/arm64) |
 | | `--profile <PROFILE>` | variant for this config environment (`MISE_ENV`/`-E`) |
@@ -255,8 +260,15 @@ Every `mise dot` subcommand and flag — one row per option.
 | | `--encrypt` | encrypt contents before saving (needs `[history.encryption] recipients`) |
 | | `--allow-plaintext` | save a credential-named file in plaintext |
 | | `-n, --dry-run` | show what each path expands to before tracking |
+| `untrack <PATH>…` | `--` | stop tracking paths; paths inside tracked dirs become `[history] exclude` rules |
+| `watch` | `--` | foreground watcher — save tracked files as they change |
+| | `--once` | rescan and sync once, then exit (timers/cron) |
+| | `-J, --json` | one JSON object per line instead of log lines |
 | `origin` | `--` | show/connect/disconnect the origin repo |
 | | `--remove` | disconnect by removing `[history.origin]`; local history stays |
+| `origin set <URL>` | `--` | connect an origin repository, then run the first sync |
+| | `--branch <BRANCH>` | branch to sync (default: the repository's default branch) |
+| | `--sync <MODE>` | `sync` pushes + applies, `fetch-only` fetches, `manual` no network |
 | `paths` | `--` | list tracked paths and how they are saved |
 | | `-J, --json` | JSON output |
 | | `--preview <PATH>` | list files tracking this path would save |
@@ -265,10 +277,15 @@ Every `mise dot` subcommand and flag — one row per option.
 | | `-r, --recursive` | list files in subdirectories too |
 | | `--tracked` / `--untracked` | only tracked / only untracked rows |
 | | `-J, --json` | JSON output |
+| `exclude <GLOB>` | `--` | never save paths matching a glob (`[history] exclude`) |
+| `include <GLOB>` | `--` | remove an exclusion glob added by `exclude` |
+| `recover` | `--` | finish recovering an interrupted dotfile operation |
+| | `--keep-current` | keep the files on disk instead of restoring recovery copies |
+| | `-y, --yes` | discard the operation's recovery copies without prompting |
 
-Deploy-mode subcommands (`add`, `apply`, `diff`, `unapply`, `edit`, `capture`,
-`exclude`, `include`, `recover`, `undo`, `notify`) exist but this repo uses
-`mode = "track"` only. The global `mise dotfiles --local` flag works on this
+Deploy-mode subcommands (`add`, `apply`, `diff`, `unapply`, `edit`) exist but
+this repo uses `mode = "track"` only; `notify` exists for `history.notify`,
+which isn't configured. The global `mise dotfiles --local` flag works on this
 machine's local-only (`track-local`) history, which is never shared.
 
 ## Resources
@@ -306,6 +323,8 @@ Repo layout: [home@windows/](home@windows/) + [home@linux/](home@linux/) mirror 
 [config@windows/](config@windows/) + [config@linux/](config@linux/) hold per-OS `~/.config/mise` contents,
 [.mise-history/](.mise-history/) holds mise metadata (`format.toml`, `manifest.json` — the
 shared enrollment where each path lists every OS variant that claimed it).
+[scripts/](scripts/) backs `mise run lint`; `hk.pkl` wires git hooks; `AGENTS.md` +
+`mise.toml` hold repo agreements and repo-local tasks.
 
 ## License
 <!-- scope: both -->
