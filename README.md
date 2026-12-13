@@ -40,10 +40,32 @@ What mise track mode gives this setup — one row per capability.
 The sync pipeline — edit → checkpoint → gated push → pull on the other machine.
 
 ```text
-edit live file (~/.bashrc, ~/.config/*, ...)
-  → watcher / `mise dot save` checkpoints it into the local bare repo
-  → `mise run dotfiles:sync` → gitleaks scans origin/main..HEAD
-  → pass → `mise dot sync` pushes; other machine `mise dot pull` applies
+ edit live file (~/.bashrc, ~/.config/*, ...)
+        │
+        ▼
+ ┌──────────────────┐   checkpoint   ┌────────────────────┐
+ │ tracked file     │ ─────────────▶ │ local bare repo    │
+ │ real path,       │ watcher /      │ .mise-history/     │
+ │ never moved      │ `dot save`     │                    │
+ └──────────────────┘                └─────────┬──────────┘
+                                               │
+                                   mise run dotfiles:sync
+                                               │
+                                               ▼
+                                        ┌─────────────┐
+                                        │  gitleaks    │  scan origin/main..HEAD
+                                        └──────┬──────┘
+                            leak → abort       │ pass
+                                               ▼
+                                        ┌─────────────┐   push   ┌─────────────────┐
+                                        │ mise dot    │ ──────▶ │ github.com/     │
+                                        │ sync        │         │ newkub/dotfiles │
+                                        └─────────────┘         └────────┬────────┘
+                                                                         │ fetch
+                                                                         ▼
+                                                          other machine:
+                                                          `mise dot pull`
+                                                          → tracked files
 ```
 
 `mode = "track"` records history only — it does not deploy or symlink files.
