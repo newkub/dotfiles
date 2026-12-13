@@ -9,19 +9,23 @@ repository.
 
 ## Table of Content
 
-- [Introduction](#introduction) · [Status](#status) · [Features](#features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Usage](#usage) · [Configuration](#configuration) · [For Agents](#for-agents) · [API References](#api-references) · [Resources](#resources) · [Development](#development) · [License](#license)
+[Introduction](#introduction) · [Status](#status) · [Features](#features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Usage](#usage) · [Configuration](#configuration) · [For Agents](#for-agents) · [API References](#api-references) · [Resources](#resources) · [Development](#development) · [License](#license)
 
 ## Introduction
 <!-- scope: both -->
 
 What this repo is and who it's for — personal dotfiles synced across machines.
 
-- Goal — keep personal dotfiles consistent across Windows and WSL machines
-- Scope — tracked config files only; no secrets, no machine-local state
-- What — dotfiles managed by mise's track mode (`mise dot` / `mise dotfiles`)
-- Why — edits stay in place, checkpoints sync through a secret-scanned gate
-- When — on any machine that declares the `[dotfiles]` table
-- For — the owner, across Windows (`Veerapong`, Windows 11) and WSL (`ArchLinux`)
+| Aspect | Detail |
+|---|---|
+| Goal | keep personal dotfiles consistent across Windows and WSL machines |
+| Scope | tracked config files only; no secrets, no machine-local state |
+| What | dotfiles managed by mise's track mode (`mise dot` / `mise dotfiles`) |
+| Why | edits stay in place, checkpoints sync through a secret-scanned gate |
+| When | on any machine that declares the `[dotfiles]` table |
+| For | the owner, across Windows (`Veerapong`, Windows 11) and WSL (`ArchLinux`) |
+| Concept | checkpoint history — files stay at real paths, mise snapshots them into a local bare repo |
+| Principle | no symlinks, no deploy step; nothing reaches origin without the gitleaks gate |
 
 ## Status
 <!-- scope: both -->
@@ -40,13 +44,13 @@ Health of the sync surfaces this repo runs on — one row per real surface.
 
 What mise track mode gives this setup — one row per capability.
 
-| Feature | Description | Concept | Principle |
-|---|---|---|---|
-| Track in place | files stay at real paths; mise snapshots them into history | checkpoint history | no symlinks, no deploy step |
-| Per-OS variants | same repo path, separate content streams per OS | variant-scoped enrollment | Windows and WSL never cross |
-| Secret gate | `gitleaks git` scans pending checkpoints before every push | gated sync | no leaks reach origin |
-| Auto capture | history watcher checkpoints edits without manual saves | event-driven snapshots | sync stays one command |
-| Synced skills | agent skills under `~/.config/agents/skills/` travel with the dotfiles | config-as-content | consistent agent setup per machine |
+| Feature | Description | Usage |
+|---|---|---|
+| Track in place | files stay at real paths; mise snapshots them into history | `mise dot status` / `mise dot save` |
+| Per-OS variants | same repo path, separate content streams per OS | `[dotfiles]` `variants` in `~/.config/mise/config.toml` |
+| Secret gate | `gitleaks git` scans pending checkpoints before every push | `mise run sync` — aborts on leaks |
+| Auto capture | history watcher checkpoints edits without manual saves | `mise bootstrap services apply` once per machine |
+| Synced skills | agent skills under `~/.config/agents/skills/` travel with the dotfiles | edit in `home@windows/.config/agents/skills/` → `mise dot save` |
 
 ## How it Works
 <!-- scope: both -->
