@@ -82,7 +82,7 @@ const MISE_BUILTINS = new Set([
 const MD_LINK = /\[[^\]]*\]\(([^)\s]+)[^)]*\)/g;
 const ANY_HEADING = /^#{1,6}\s/;
 const slug = (h: string) =>
-  h.trim().toLowerCase().replace(/[^\p{L}\p{N}\p{M}_\- ]/gu, "").replace(/ +/g, "-");
+  h.trim().toLowerCase().replace(/[^\p{L}\p{N}\p{M}_\- ]/gu, "").replace(/ /g, "-");
 const headingText = (line: string) => line.trim().replace(/^#{1,6}\s+/, "").replace(/\s+#+\s*$/, "");
 const isExternal = (p: string) => /^[a-z]+:/i.test(p) || p.startsWith("#") || p.startsWith("mailto:");
 
