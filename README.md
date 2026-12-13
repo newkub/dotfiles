@@ -48,13 +48,13 @@ Health of the sync surfaces this repo runs on — one row per real surface.
 
 What mise track mode gives this setup — one row per capability.
 
-| Feature | Description | Usage | Status | Requires |
-|---|---|---|---|---|
-| Track in place | files stay at real paths; mise snapshots them into history | `mise dot status` / `mise dot save` | stable | mise with `dot` support |
-| Per-OS variants | same repo path, separate content streams per OS | `[dotfiles]` `variants` in `~/.config/mise/config.toml` | stable | per-machine `[dotfiles]` table |
-| Secret gate | `gitleaks git` scans pending checkpoints before every push | `mise run sync` — aborts on leaks | stable | `gitleaks` on PATH |
-| Auto capture | history watcher checkpoints edits without manual saves | `mise bootstrap services apply` once per machine | stable | bootstrap services applied |
-| Synced skills | agent skills under `~/.config/agents/skills/` travel with the dotfiles | edit in `home@windows/.config/agents/skills/` → `mise dot save` | stable | skills enrolled under `[dotfiles]` |
+| Feature | Description | Usage | Status | Requires | Limitations |
+|---|---|---|---|---|---|
+| Track in place | files stay at real paths; mise snapshots them into history | `mise dot status` / `mise dot save` | stable | mise with `dot` support | per-OS streams — files never cross OS |
+| Per-OS variants | same repo path, separate content streams per OS | `[dotfiles]` `variants` in `~/.config/mise/config.toml` | stable | per-machine `[dotfiles]` table | same path must exist on both OSes |
+| Secret gate | `gitleaks git` scans pending checkpoints before every push | `mise run sync` — aborts on leaks | stable | `gitleaks` on PATH | scans `origin/main..HEAD` only |
+| Auto capture | history watcher checkpoints edits without manual saves | `mise bootstrap services apply` once per machine | stable | bootstrap services applied | watcher must stay enabled |
+| Synced skills | agent skills under `~/.config/agents/skills/` travel with the dotfiles | edit in `home@windows/.config/agents/skills/` → `mise dot save` | stable | skills enrolled under `[dotfiles]` | skills sync per-OS like any file |
 
 ## How it Works
 <!-- scope: both -->
