@@ -7,22 +7,21 @@ repository.
 
 [Usage](#usage) · [Configuration](#configuration) · [API References](#api-references) · [Development](#development)
 
-## Contents
+## Table of Content
 
-- [Introduction](#introduction) · [Status](#status) · [Features](#features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Usage](#usage) · [Configuration](#configuration) · [Deploy](#deploy) · [Release](#release) · [For Agents](#for-agents) · [API References](#api-references) · [Resources](#resources) · [Development](#development) · [License](#license)
+- [Introduction](#introduction) · [Status](#status) · [Features](#features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Usage](#usage) · [Configuration](#configuration) · [For Agents](#for-agents) · [API References](#api-references) · [Resources](#resources) · [Development](#development) · [License](#license)
 
 ## Introduction
 <!-- scope: both -->
 
 What this repo is and who it's for — personal dotfiles synced across machines.
 
-Dotfiles managed by mise's track mode: every tracked file keeps its real path on
-each machine, edits are checkpointed automatically, and a secret-scanning gate
-stands between local history and the GitHub origin.
-
-Two machines share the repo — Windows (`Veerapong`, Windows 11) and WSL
-(`ArchLinux`) — each declaring its own `[dotfiles]` table in
-`~/.config/mise/config.toml`.
+- Goal — keep personal dotfiles consistent across Windows and WSL machines
+- Scope — tracked config files only; no secrets, no machine-local state
+- What — dotfiles managed by mise's track mode (`mise dot` / `mise dotfiles`)
+- Why — edits stay in place, checkpoints sync through a secret-scanned gate
+- When — on any machine that declares the `[dotfiles]` table
+- For — the owner, across Windows (`Veerapong`, Windows 11) and WSL (`ArchLinux`)
 
 ## Status
 <!-- scope: both -->
@@ -71,18 +70,6 @@ capture.
 `gitleaks git` over `origin/main..HEAD` in the local history repo and aborts
 before `mise dot sync` when it finds a leak. Bare `mise dot sync`/`push` skips
 the gate — do not use them.
-
-## Packages
-<!-- scope: root -->
-
-Not applicable — this repo publishes no packages to a registry; it is a
-config store synced by mise, not an installable artifact.
-
-## Workspace
-<!-- scope: root -->
-
-Not applicable — not a monorepo; the per-OS trees (`home@*`, `config@*`) are
-file content mise tracks, not workspace packages.
 
 ## Get Started
 <!-- scope: both -->
@@ -186,19 +173,6 @@ Never track secrets (`*.env`, `auth.json`, `credentials*`, `secrets.json`,
 `hosts.yml` with tokens, `.git-credentials`, `*.pem`, `*.key`) — use `exclude`
 or keep them untracked. The audit procedure lives in the synced
 [check-config](home@windows/.config/agents/skills/check-config/SKILL.md) skill.
-
-## Deploy
-<!-- scope: both -->
-
-Not applicable — nothing deploys; files reach machines through
-`mise dot pull` on the sync pipeline, not a deploy target.
-
-## Release
-<!-- scope: both -->
-
-Not applicable — no published releases or tags; history lives in git log and
-mise checkpoints. [Commits](https://github.com/newkub/dotfiles/commits/main) ·
-[Releases](https://github.com/newkub/dotfiles/releases)
 
 ## For Agents
 <!-- scope: both -->
