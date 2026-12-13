@@ -5,6 +5,7 @@ run = '''
 $ErrorActionPreference = "Continue"
 $ProgressPreference = "SilentlyContinue"
 $script:failed = 0
+$env:PATH = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:PATH"
 
 function Strip-Ansi ($text) {
     $text -replace '\x1b\[[0-9;]*m', ''
@@ -85,7 +86,7 @@ Step "winget" {
 Step "bun" { bun update -g }
 Step "npm" { npm update -g }
 Step "pnpm" {
-    if (Get-Command pnpm -ErrorAction SilentlyContinue) { pnpm update -g } else { Write-Host "  pnpm not installed, skipping" -ForegroundColor Yellow }
+    if (Get-Command pnpm -ErrorAction SilentlyContinue) { pnpm update -g } else { Write-Host "  pnpm not installed, skipping" -ForegroundColor Yellow; $LASTEXITCODE = 0 }
 }
 
 Step "pip" {
@@ -101,6 +102,7 @@ Step "pipx" {
         pipx upgrade-all
     } else {
         Write-Host "  pipx not installed, skipping" -ForegroundColor Yellow
+        $LASTEXITCODE = 0
     }
 }
 
@@ -109,6 +111,7 @@ Step "choco" {
         choco upgrade all -y
     } else {
         Write-Host "  not admin, skipping choco" -ForegroundColor Yellow
+        $LASTEXITCODE = 0
     }
 }
 
@@ -128,6 +131,7 @@ Step "wsl" {
         wsl --update
     } else {
         Write-Host "  skip wsl (not admin or not installed)" -ForegroundColor Yellow
+        $LASTEXITCODE = 0
     }
 }
 
@@ -181,6 +185,7 @@ run = '& { function Show-Section ($title, $script, $limit = 0) { Write-Host "`n=
 description = "Export installed programs (winget/scoop/mise) into tracked ~/.config/machine/"
 shell = "pwsh -NoProfile -Command"
 run = '''
+$env:PATH = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:PATH"
 $dir = "$env:USERPROFILE\.config\machine"
 New-Item -ItemType Directory -Path $dir -Force | Out-Null
 winget export -o "$dir\winget-packages.json" --accept-source-agreements
@@ -193,6 +198,7 @@ Write-Host "[program-export] wrote $dir" -ForegroundColor Green
 description = "Restore programs from ~/.config/machine inventories (winget import + scoop install + mise install)"
 shell = "pwsh -NoProfile -Command"
 run = '''
+$env:PATH = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:PATH"
 $dir = "$env:USERPROFILE\.config\machine"
 $ErrorActionPreference = "Continue"
 
@@ -400,6 +406,8 @@ clang = "latest"
 lychee = "latest"
 "github:rediff-app/rediff" = "latest"
 node = "26.13.0"
+"github:multica-ai/multica" = "latest"
+"github:skwir-org/skwir" = "latest"
 [tools."github:igor-gregori/driveleaf"]
 version = "latest"
 asset_pattern = "Driveleaf_*_x64-portable.exe"

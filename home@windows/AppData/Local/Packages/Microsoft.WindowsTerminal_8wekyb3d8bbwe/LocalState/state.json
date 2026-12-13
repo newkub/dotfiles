@@ -37,7 +37,7 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{bfd3bb5e-8846-44c6-b809-4b05ff4a47ea}",
+					"sessionId" : "{850eb5f5-fe61-453e-88cd-88701b8c7737}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
