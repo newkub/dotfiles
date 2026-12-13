@@ -5,7 +5,7 @@ Personal dotfiles tracked in place by [mise](https://mise.jdx.dev) `[dotfiles]`
 are; mise saves checkpoints into a local bare repo and syncs them to this
 repository.
 
-[Introduction](#introduction) · [Key Features](#key-features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Usage](#usage) · [mise dot](#mise-dot) · [mise tasks](#mise-tasks) · [Configuration](#configuration) · [Storage](#storage) · [Status](#status) · [For Agents](#for-agents) · [API References](#api-references) · [CLI — mise dot](#cli-mise-dot) · [Resources](#resources) · [Development](#development) · [License](#license)
+[Introduction](#introduction) · [Key Features](#key-features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Usage](#usage) · [mise dot](#mise-dot) · [mise tasks](#mise-tasks) · [Configuration](#configuration) · [Storage](#storage) · [Status](#status) · [For Agents](#for-agents) · [API References](#api-references) · [CLI — mise dot](#cli--mise-dot) · [Resources](#resources) · [Development](#development) · [License](#license)
 
 ## Introduction
 <!-- scope: both -->
