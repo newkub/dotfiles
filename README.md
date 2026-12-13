@@ -74,7 +74,7 @@ the gate — do not use them.
 ## Get Started
 <!-- scope: both -->
 
-Prereqs, install, and the first commands that prove sync works.
+Prereqs and install — everything after that lives in [Usage](#usage).
 
 ### Prerequisites
 
