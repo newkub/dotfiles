@@ -8,6 +8,7 @@ repository.
 [Usage](#usage) · [Configuration](#configuration) · [API References](#api-references) · [Development](#development)
 
 ## Introduction
+<!-- scope: both -->
 
 What this repo is and who it's for — personal dotfiles synced across machines.
 
@@ -20,6 +21,7 @@ Two machines share the repo — Windows (`Veerapong`, Windows 11) and WSL
 `~/.config/mise/config.toml`.
 
 ## Features
+<!-- scope: both -->
 
 What mise track mode gives this setup — one row per capability.
 
@@ -32,6 +34,7 @@ What mise track mode gives this setup — one row per capability.
 | Synced skills | agent skills under `~/.config/agents/skills/` travel with the dotfiles | config-as-content | consistent agent setup per machine |
 
 ## How it Works
+<!-- scope: both -->
 
 The sync pipeline — edit → checkpoint → gated push → pull on the other machine.
 
@@ -54,22 +57,40 @@ before `mise dot sync` when it finds a leak. Bare `mise dot sync`/`push` skips
 the gate — do not use them.
 
 ## Get Started
+<!-- scope: both -->
 
 Prereqs, install, and the first commands that prove sync works.
 
+### Prerequisites
+
+- `mise` — a version that ships `mise dot` / `mise dotfiles`; verify with `mise --version`
+- `gitleaks` — the sync gate scans checkpoints before every push
+- Per-machine `[dotfiles]` table + `[history.origin]` in
+  `~/.config/mise/config.toml` / `config.local.toml` — see [Configuration](#configuration)
+
+### Installation
+
 ```bash
-# prerequisites — mise >= the version that ships `mise dot`; verify with `mise --version`
-mise install
+mise install   # toolchains declared in mise.toml
+```
 
-# this repo is the sync target — machines pull through mise, not git clone
-git clone git@github.com:newkub/dotfiles.git && cd dotfiles   # optional: browse snapshots
+This repo is the sync target — machines pull through `mise dot sync`, not
+`git clone`. Cloning is optional, for browsing snapshots:
 
-# per machine, once — declare tracked entries + origin (see [Configuration](#configuration))
-mise dot sync            # pull incoming checkpoints from the other machine
-mise bootstrap services apply   # start the history watcher
+```bash
+git clone git@github.com:newkub/dotfiles.git && cd dotfiles
+```
+
+### Verify
+
+```bash
+mise dot status        # expected: tracked entries listed, no missing state
+mise dot sync          # pull incoming checkpoints from the other machine
+mise bootstrap services apply   # start the history watcher (once per machine)
 ```
 
 ## Usage
+<!-- scope: both -->
 
 Day-to-day commands — `mise dot` surface and repo-local mise tasks.
 
@@ -96,6 +117,7 @@ mise dot track <path>  # start tracking a new file/dir in place
 | Program restore | `mise run restore-programs` — reinstall from inventories |
 
 ## Configuration
+<!-- scope: both -->
 
 Per-machine `[dotfiles]` declarations, origin repo, watcher service, secret rules.
 
@@ -138,6 +160,7 @@ or keep them untracked. The audit procedure lives in the synced
 [check-config](home@windows/.config/agents/skills/check-config/SKILL.md) skill.
 
 ## For Agents
+<!-- scope: both -->
 
 Agent-facing contract — repo agreements and the synced skills that travel with it.
 
@@ -153,6 +176,7 @@ Agent-facing contract — repo agreements and the synced skills that travel with
 | `apply-to-computer` | pull incoming changes, resolve conflicts, verify, rollback |
 
 ## API References
+<!-- scope: both -->
 
 Every `mise dot` subcommand and flag — one row per option.
 
@@ -222,6 +246,7 @@ Deploy-mode subcommands (`add`, `apply`, `diff`, `unapply`, `edit`, `capture`,
 machine's local-only (`track-local`) history, which is never shared.
 
 ## Resources
+<!-- scope: both -->
 
 External docs and repo files worth knowing.
 
@@ -231,6 +256,7 @@ External docs and repo files worth knowing.
 - [mise.toml](mise.toml) — repo-local task definitions (`sync`/`status`/`export`/`restore`)
 
 ## Development
+<!-- scope: both -->
 
 Contributing to this repo — clone, install, repo-local tasks, layout.
 
@@ -253,7 +279,6 @@ Repo layout: [home@windows/](home@windows/) + [home@linux/](home@linux/) mirror 
 shared enrollment where each path lists every OS variant that claimed it).
 
 ## License
-
-All rights reserved — personal config, not open source.
+<!-- scope: both -->
 
 Private — all rights reserved.
