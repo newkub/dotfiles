@@ -20,6 +20,14 @@ What this repo is and who it's for — personal dotfiles synced across machines.
 | Why | edits stay in place, checkpoints sync through a secret-scanned gate |
 | When | on any machine that declares the `[dotfiles]` table |
 | For | the owner, across Windows (`Veerapong`, Windows 11) and WSL (`ArchLinux`) |
+| Platforms | Windows 11 + WSL (`ArchLinux`) — per-OS variants, files never cross |
+| Maturity | stable — personal daily driver on both machines |
+| Maintainers | owner only (`newkub`) — private repo, no public maintainers |
+| Non-goals | no secrets tracked, no cross-OS sharing, no symlink/deploy mode |
+| Privacy | everything stays local + private GitHub repo; gitleaks gate before every push |
+| Alternatives | chezmoi, GNU stow, manual symlinks — mise track mode keeps real paths |
+| Constraints | two machines max; per-OS content streams; secrets must stay untracked |
+| Support | none public — personal config; fix locally or ask the owner |
 | Concept | checkpoint history — files stay at real paths, mise snapshots them into a local bare repo |
 | Principle | no symlinks, no deploy step; nothing reaches origin without the gitleaks gate |
 
