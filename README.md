@@ -87,6 +87,7 @@ Prereqs, install, and the first commands that prove sync works.
 
 ```bash
 mise install   # toolchains declared in mise.toml
+mise bootstrap services apply   # start the history watcher (once per machine)
 ```
 
 This repo is the sync target — machines pull through `mise dot sync`, not
@@ -101,7 +102,6 @@ git clone git@github.com:newkub/dotfiles.git && cd dotfiles
 ```bash
 mise dot status        # expected: tracked entries listed, no missing state
 mise dot sync          # pull incoming checkpoints from the other machine
-mise bootstrap services apply   # start the history watcher (once per machine)
 ```
 
 ## Usage
@@ -130,6 +130,7 @@ mise dot track <path>  # start tracking a new file/dir in place
 | Status | `mise run dotfiles-status` |
 | Program export | `mise run program-export` — inventories into `~/.config/machine` |
 | Program restore | `mise run restore-programs` — reinstall from inventories |
+| Lint | `mise run lint` — repo checks (JSON, links, commands, secrets) |
 
 ## Configuration
 <!-- scope: both -->
@@ -287,6 +288,7 @@ mise run status        # repo-local convenience task → `mise dotfiles status`
 | Status | `mise run status` / `mise run dotfiles-status` |
 | Export | `mise run export` — program inventories |
 | Restore | `mise run restore` — reinstall programs |
+| Lint | `mise run lint` — JSON, links, commands, secret scan |
 
 Repo layout: [home@windows/](home@windows/) + [home@linux/](home@linux/) mirror `$HOME` per OS,
 [config@windows/](config@windows/) + [config@linux/](config@linux/) hold per-OS `~/.config/mise` contents,
@@ -295,5 +297,7 @@ shared enrollment where each path lists every OS variant that claimed it).
 
 ## License
 <!-- scope: both -->
+
+License terms for this repo — personal config, not open source.
 
 Private — all rights reserved.
