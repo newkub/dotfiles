@@ -138,7 +138,7 @@ or keep them untracked. The audit procedure lives in the synced
 
 ### CLI — `mise dot`
 
-| Item | Option | Description |
+| API | Option | Description |
 |---|---|---|
 | `status` (`ls`) | — | state of `[dotfiles]` entries + history sections |
 | `status` (`ls`) | `-v, --verbose` | list every entry, not just ones needing attention |
