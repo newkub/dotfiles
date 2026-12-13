@@ -5,7 +5,7 @@ Personal dotfiles tracked in place by [mise](https://mise.jdx.dev) `[dotfiles]`
 are; mise saves checkpoints into a local bare repo and syncs them to this
 repository.
 
-[Introduction](#introduction) · [Status](#status) · [Key Features](#key-features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Usage](#usage) · [mise dot](#mise-dot) · [mise tasks](#mise-tasks) · [Configuration](#configuration) · [Data Store](#data-store) · [For Agents](#for-agents) · [API References](#api-references) · [CLI — mise dot](#cli-mise-dot) · [Resources](#resources) · [Development](#development) · [License](#license)
+[Introduction](#introduction) · [Status](#status) · [Key Features](#key-features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Usage](#usage) · [mise dot](#mise-dot) · [mise tasks](#mise-tasks) · [Configuration](#configuration) · [Storage](#storage) · [For Agents](#for-agents) · [API References](#api-references) · [CLI — mise dot](#cli-mise-dot) · [Resources](#resources) · [Development](#development) · [License](#license)
 
 ## Introduction
 <!-- scope: both -->
@@ -169,7 +169,7 @@ Never track secrets (`*.env`, `auth.json`, `credentials*`, `secrets.json`,
 or keep them untracked. The audit procedure lives in the synced
 [check-config](home@windows/.config/agents/skills/check-config/SKILL.md) skill.
 
-## Data Store
+## Storage
 <!-- scope: both -->
 
 Where state lives — checkpoint history and program inventories.
