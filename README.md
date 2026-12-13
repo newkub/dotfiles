@@ -5,43 +5,36 @@ Personal dotfiles tracked in place by [mise](https://mise.jdx.dev) `[dotfiles]`
 are; mise saves checkpoints into a local bare repo and syncs them to this
 repository.
 
-[Introduction](#introduction) · [Status](#status) · [Key Features](#key-features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Usage](#usage) · [mise dot](#mise-dot) · [mise tasks](#mise-tasks) · [Configuration](#configuration) · [Storage](#storage) · [For Agents](#for-agents) · [API References](#api-references) · [CLI — mise dot](#cli-mise-dot) · [Resources](#resources) · [Development](#development) · [License](#license)
+[Introduction](#introduction) · [Key Features](#key-features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Usage](#usage) · [mise dot](#mise-dot) · [mise tasks](#mise-tasks) · [Configuration](#configuration) · [Storage](#storage) · [Status](#status) · [For Agents](#for-agents) · [API References](#api-references) · [CLI — mise dot](#cli-mise-dot) · [Resources](#resources) · [Development](#development) · [License](#license)
 
 ## Introduction
 <!-- scope: both -->
 
 What this repo is and who it's for — personal dotfiles synced across machines.
 
-| Aspect | Detail |
+| Dimension | Detail |
 |---|---|
 | Goal | keep personal dotfiles consistent across Windows and WSL machines |
-| Scope | tracked config files only; no secrets, no machine-local state |
 | What | dotfiles managed by mise's track mode (`mise dot` / `mise dotfiles`) |
 | Why | edits stay in place, checkpoints sync through a secret-scanned gate |
 | When | on any machine that declares the `[dotfiles]` table |
 | For | the owner, across Windows (`Veerapong`, Windows 11) and WSL (`ArchLinux`) |
+| Domain | developer tooling — personal config / dotfile management |
+| Scope | tracked config files only; no secrets, no machine-local state |
 | Platforms | Windows 11 + WSL (`ArchLinux`) — per-OS variants, files never cross |
+| Stack | mise `[dotfiles]` track mode; bash/PowerShell, editor and agent configs |
 | Maturity | stable — personal daily driver on both machines |
 | Maintainers | owner only (`newkub`) — private repo, no public maintainers |
+| Support | none public — personal config; fix locally or ask the owner |
 | Non-goals | no secrets tracked, no cross-OS sharing, no symlink/deploy mode |
-| Privacy | everything stays local + private GitHub repo; gitleaks gate before every push |
 | Alternatives | chezmoi, GNU stow, manual symlinks — mise track mode keeps real paths |
 | Constraints | two machines max; per-OS content streams; secrets must stay untracked |
-| Support | none public — personal config; fix locally or ask the owner |
+| Privacy | everything stays local + private GitHub repo; gitleaks gate before every push |
+| Security | `gitleaks` scans every push; secrets excluded by convention + audit skill |
+| i18n | English-only config files — no UI, no locales |
+| Performance | local checkpoints, one gated push per sync — no deploy step |
 | Concept | checkpoint history — files stay at real paths, mise snapshots them into a local bare repo |
 | Principle | no symlinks, no deploy step; nothing reaches origin without the gitleaks gate |
-
-## Status
-<!-- scope: both -->
-
-Health of the sync surfaces this repo runs on — one row per real surface.
-
-| Surface | Status | Evidence |
-|---|---|---|
-| Secret gate | 🟢 wired | `gitleaks git` in [`mise run sync`](mise.toml) before every push |
-| Sync | 🟢 live | [`mise dot sync`](#usage) pushes checkpoints to origin |
-| Watcher | 🟢 declared | `[bootstrap.services.mise-history]` — apply per machine |
-| Machines | 🟢 2/2 | Windows + WSL `[dotfiles]` variants declared |
 
 ## Key Features
 <!-- scope: both -->
@@ -179,6 +172,18 @@ Where state lives — checkpoint history and program inventories.
 | Checkpoint history | bare git repo | `.mise-history/` (per machine) | every tracked-file snapshot mise saves |
 | Enrollment manifest | json | `.mise-history/manifest.json` | shared path → OS-variant claims |
 | Program inventories | json | `~/.config/machine/` | winget/scoop/mise exports for `export`/`restore` tasks |
+
+## Status
+<!-- scope: both -->
+
+Health of the sync surfaces this repo runs on — one row per real surface.
+
+| Surface | Status | Checked | Evidence |
+|---|---|---|---|
+| Secret gate | 🟢 wired | 2026-12-13 | `gitleaks git` in [`mise run sync`](mise.toml) before every push |
+| Sync | 🟢 live | 2026-12-13 | [`mise dot sync`](#usage) pushes checkpoints to origin |
+| Watcher | 🟢 declared | 2026-12-13 | `[bootstrap.services.mise-history]` — apply per machine |
+| Machines | 🟢 2/2 | 2026-12-13 | Windows + WSL `[dotfiles]` variants declared |
 
 ## For Agents
 <!-- scope: both -->
