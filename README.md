@@ -5,7 +5,7 @@ Personal dotfiles tracked in place by [mise](https://mise.jdx.dev) `[dotfiles]`
 are; mise saves checkpoints into a local bare repo and syncs them to this
 repository.
 
-[Introduction](#introduction) · [Status](#status) · [Key Features](#key-features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Usage](#usage) · [mise dot](#mise-dot) · [mise tasks](#mise-tasks) · [Configuration](#configuration) · [For Agents](#for-agents) · [API References](#api-references) · [CLI — mise dot](#cli-mise-dot) · [Resources](#resources) · [Development](#development) · [License](#license)
+[Introduction](#introduction) · [Status](#status) · [Key Features](#key-features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Usage](#usage) · [mise dot](#mise-dot) · [mise tasks](#mise-tasks) · [Configuration](#configuration) · [Data Store](#data-store) · [For Agents](#for-agents) · [API References](#api-references) · [CLI — mise dot](#cli-mise-dot) · [Resources](#resources) · [Development](#development) · [License](#license)
 
 ## Introduction
 <!-- scope: both -->
@@ -48,13 +48,13 @@ Health of the sync surfaces this repo runs on — one row per real surface.
 
 What mise track mode gives this setup — one row per capability.
 
-| Feature | Description | Usage | Status | Requires | Limitations |
-|---|---|---|---|---|---|
-| Track in place | files stay at real paths; mise snapshots them into history | `mise dot status` / `mise dot save` | stable | mise with `dot` support | per-OS streams — files never cross OS |
-| Per-OS variants | same repo path, separate content streams per OS | `[dotfiles]` `variants` in `~/.config/mise/config.toml` | stable | per-machine `[dotfiles]` table | same path must exist on both OSes |
-| Secret gate | `gitleaks git` scans pending checkpoints before every push | `mise run sync` — aborts on leaks | stable | `gitleaks` on PATH | scans `origin/main..HEAD` only |
-| Auto capture | history watcher checkpoints edits without manual saves | `mise bootstrap services apply` once per machine | stable | bootstrap services applied | watcher must stay enabled |
-| Synced skills | agent skills under `~/.config/agents/skills/` travel with the dotfiles | edit in `home@windows/.config/agents/skills/` → `mise dot save` | stable | skills enrolled under `[dotfiles]` | skills sync per-OS like any file |
+| Feature | Description | Usage |
+|---|---|---|
+| Track in place | files stay at real paths; mise snapshots them into history | `mise dot status` / `mise dot save` |
+| Per-OS variants | same repo path, separate content streams per OS | `[dotfiles]` `variants` in `~/.config/mise/config.toml` |
+| Secret gate | `gitleaks git` scans pending checkpoints before every push | `mise run sync` — aborts on leaks |
+| Auto capture | history watcher checkpoints edits without manual saves | `mise bootstrap services apply` once per machine |
+| Synced skills | agent skills under `~/.config/agents/skills/` travel with the dotfiles | edit in `home@windows/.config/agents/skills/` → `mise dot save` |
 
 ## How it Works
 <!-- scope: both -->
@@ -169,6 +169,17 @@ Never track secrets (`*.env`, `auth.json`, `credentials*`, `secrets.json`,
 or keep them untracked. The audit procedure lives in the synced
 [check-config](home@windows/.config/agents/skills/check-config/SKILL.md) skill.
 
+## Data Store
+<!-- scope: both -->
+
+Where state lives — checkpoint history and program inventories.
+
+| Store | Kind | Location | Purpose |
+|---|---|---|---|
+| Checkpoint history | bare git repo | `.mise-history/` (per machine) | every tracked-file snapshot mise saves |
+| Enrollment manifest | json | `.mise-history/manifest.json` | shared path → OS-variant claims |
+| Program inventories | json | `~/.config/machine/` | winget/scoop/mise exports for `export`/`restore` tasks |
+
 ## For Agents
 <!-- scope: both -->
 
@@ -260,10 +271,12 @@ machine's local-only (`track-local`) history, which is never shared.
 
 External docs and repo files worth knowing.
 
-- <https://mise.jdx.dev/dotfiles.html> — `[dotfiles]` entry modes and variants
-- <https://mise.jdx.dev/dotfiles/history.html> — checkpoint history and sync
-- [AGENTS.md](AGENTS.md) — repo working agreements
-- [mise.toml](mise.toml) — repo-local task definitions (`sync`/`status`/`export`/`restore`)
+| Resource | Description | Link |
+|---|---|---|
+| mise dotfiles docs | `[dotfiles]` entry modes and variants | <https://mise.jdx.dev/dotfiles.html> |
+| mise history docs | checkpoint history and sync | <https://mise.jdx.dev/dotfiles/history.html> |
+| AGENTS.md | repo working agreements | [AGENTS.md](AGENTS.md) |
+| mise.toml | repo-local task definitions (`sync`/`status`/`export`/`restore`/`lint`) | [mise.toml](mise.toml) |
 
 ## Development
 <!-- scope: both -->
