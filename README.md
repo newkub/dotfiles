@@ -7,10 +7,6 @@ repository.
 
 [Usage](#usage) · [Configuration](#configuration) · [API References](#api-references) · [Development](#development)
 
-## Contents
-
-- [Introduction](#introduction) · [Features](#features) · [How it Works](#how-it-works) · [Get Started](#get-started) · [Usage](#usage) · [Configuration](#configuration) · [For Agents](#for-agents) · [API References](#api-references) · [Resources](#resources) · [Development](#development) · [License](#license)
-
 ## Introduction
 
 What this repo is and who it's for — personal dotfiles synced across machines.
