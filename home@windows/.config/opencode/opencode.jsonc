@@ -19,8 +19,21 @@
   },
   "lsp": {
     "ccls": {
-      "command": ["ccls"],
-      "extensions": [".c", ".cpp", ".cc", ".cxx", ".c++", ".h", ".hpp", ".hh", ".hxx", ".h++"]
+      "command": [
+        "ccls"
+      ],
+      "extensions": [
+        ".c",
+        ".cpp",
+        ".cc",
+        ".cxx",
+        ".c++",
+        ".h",
+        ".hpp",
+        ".hh",
+        ".hxx",
+        ".h++"
+      ]
     }
   },
   "mcp": {
@@ -136,22 +149,6 @@
         "bunx",
         "mcp-remote",
         "https://storage.googleapis.com/storage/mcp"
-      ],
-      "enabled": true
-    },
-    "github-mcp": {
-      "type": "local",
-      "command": [
-        "bun",
-        "D:\\harness/mcp/github-mcp/src/main.ts"
-      ],
-      "enabled": true
-    },
-    "harness-mcp": {
-      "type": "local",
-      "command": [
-        "bun",
-        "D:\\harness/mcp/harness-mcp/src/main.ts"
       ],
       "enabled": true
     },
@@ -318,14 +315,6 @@
     "workos": {
       "type": "remote",
       "url": "https://mcp.workos.com/mcp",
-      "enabled": true
-    },
-    "wrikka-git-mcp": {
-      "type": "local",
-      "command": [
-        "bun",
-        "D:\\harness/mcp/git-mcp/src/main.ts"
-      ],
       "enabled": true
     }
   }

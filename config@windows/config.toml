@@ -408,6 +408,8 @@ lychee = "latest"
 node = "26.13.0"
 "github:multica-ai/multica" = "latest"
 "github:skwir-org/skwir" = "latest"
+"github:rokartur/rscode" = "latest"
+opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
 [tools."github:igor-gregori/driveleaf"]
 version = "latest"
 asset_pattern = "Driveleaf_*_x64-portable.exe"

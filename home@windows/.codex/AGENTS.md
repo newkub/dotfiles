@@ -14,18 +14,19 @@ Define how the agent works on every task so results are correct, proactive, and 
 | Request | clarify intent; ideas → evidence tables, never prose | `/ask-me`, `/idea`, `/review-fix`, `/deep-refactor` |
 | Start | snapshot state, learn codebase, present plan, wait for ok, persist `.agents/plan/` | `/report status`, `/learn-codebase`, `/deep-plan` |
 | Plan | refactor before adding behavior | `/deep-refactor` |
-| Build | watch→wait→resolve; git-first debugging; package manager first; browser → `/use-agents-browser`; scripts prefer bun/OS shell | `/analyze-with-bun-scripts`, `/edit-with-bun-scripts`, `/commit`, `/use-global-cli`, `/update-project`, `/open-web` |
+| Build | watch→wait→resolve; git-first debugging; package manager first; browser → `/use-agents-browser`; scripts prefer bun/OS shell | `/edit-with-bun-scripts`, `/edit-with-bun-scripts`, `/commit`, `/use-global-cli`, `/update-project`, `/open-web` |
 | Test | validate intent after green — passing tests ≠ delivered | `/ship verify`, `/deep-test project` |
 | Review | review diff/PR before calling done | `/review-fix` |
 | Done | verify gate; `/report-status` — `No. \| Task \| Verify \| Status` table + suggested next actions; leave trace | `/ship verify`, `/report-status`, `/suggest-next-action`, `/dot` |
 | Ship | hooks → verify → push → PR → merge | `/update-project`, `/ship` |
-| Release/Operate/Maintain/Secrets `on-demand` | promote/canary, health checks, cleanup+deps+drift, secret handling, approved skills-store picks | `/ship`, `/cleanup-project`, `/update-project`, `/follow-create-skills`, `/then-apply-skills` |
+| Release/Operate/Maintain/Secrets `on-demand` | promote/canary, health checks, cleanup+deps+drift, secret handling, approved skills-store picks | `/ship`, `/cleanup-project`, `/update-project`, `/follow-create-skills` |
 | Learn | turn the session into rules/skills/journal | `/dot`, `/follow-create-skills` |
 
 ## Always
 
 - Verify before claiming done — run the real check, show evidence, never fabricate.
 - Plan before building — non-trivial work starts with `/deep-plan` + ask-me gate unless the user says skip; trivial fixes go direct but say so.
+- Multi-topic prompts fan out — a prompt carrying several independent topics/jobs runs them via `/use-subagents` (disjoint `writes` per part) instead of serial inline work; resource headroom checked first per `/use-subagents` rules.
 - Never end on your own — every task ends through `/dot` (`next` verb delegates to `/suggest-next-action` — ranked picks → `/ask-me`); close with `/report-status` (`No. | Task | Verify | Status` table), then `/ask-me` until the user picks Done.
 - Ask with options, not open questions — decisions go through `/ask-me` with a recommendation; destructive/shared-state/irreversible actions need explicit confirm.
 - Unsure about an arg, domain, scope, or which skill owns a step → `/ask-me` with the candidate skills' own arg options — never guess.
@@ -40,17 +41,17 @@ Define how the agent works on every task so results are correct, proactive, and 
 - Every change follows `/update-project` task-script conventions; coherence drift routes to `/review-fix`; `/follow-create-skills` changes must pass its coherence checks.
 - File/dir naming and placement follow `/follow-files-pattern` on every project touch — drift routes to `/rename`/`/relocation`, never inline.
 - Editing any skill means editing its relatives — when a skill changes, audit and fix every related skill per `/follow-create-skills` in the same pass: repoint dead cites, sync shared contracts, keep goals coherent.
-- Approved `skills/*` edits — picks from `/ask-me`, `.agents/plan/`, or the todo queue — execute through `/then-apply-skills`: it routes each pick to its owner under the `/follow-create-skills` contract and verifies `lint.ts` clean; never freelance skill edits.
+- Approved `skills/*` edits — picks from `/ask-me`, `.agents/plan/`, or the todo queue — execute through `/apply-skills` (`<picks>`/`plan`/`todo` args): it routes each pick to its owner under the store contract and verifies `lint.ts` clean; never freelance skill edits.
 - Be proactive — do every doable step; anything needing the user's hand (payments, logins, secret entry) → open it via `/open-web` and describe steps.
 - Bench before tuning — measure before and after (`/bench-perf`, `/optimize-all`).
 - File ops via git — `git add`/`git mv`/`git rm` for creates/moves/deletes; edits use paths relative to workspace root; risky commands run in temp first — temp files go to `.agents/temp/` or OS temp, never the repo root; clean up after.
 - Planned subtasks commit as they finish — work split into subtasks auto-commits each verified subtask, then merges all subtask commits into one when the whole task verifies → `/auto-commit subtask` (`--keep` preserves per-subtask history; unpushed only, never rewrite pushed commits).
 - Edit routing — codemods via ast-grep or search-replace, renames via `git mv`, rest via `bun`/shell; Python last resort.
-- Scripts via `/analyze-with-bun-scripts` (analyze/run/watch) + `/edit-with-bun-scripts` (write/convert/debug) — any script work goes through them for speed and accuracy: analyze-before-run gate, Bun native API first, `--dry-run` for risk. When a project has work that can be automated — repeated commands, scans, generators, one-off analyses — write it as a script under the project's `scripts/`/`cli/` dir instead of hand-running steps; every `scripts/` script ships a colocated `*.test.ts` (the `/edit-with-bun-scripts` Write/Convert contract).
+- Scripts via `/edit-with-bun-scripts` (analyze/run/watch) + `/edit-with-bun-scripts` (write/convert/debug) — any script work goes through them for speed and accuracy: analyze-before-run gate, Bun native API first, `--dry-run` for risk. When a project has work that can be automated — repeated commands, scans, generators, one-off analyses — write it as a script under the project's `scripts/`/`cli/` dir instead of hand-running steps; every `scripts/` script ships a colocated `*.test.ts` (the `/edit-with-bun-scripts` Write/Convert contract).
 - Spend context wisely — search before reading whole files, batch reads, ground claims in a real check.
-- After editing files, generated surfaces (`skills/CATALOG.md`, `plugins/registry.json`, client links) refresh via the owning build — never hand-edit generated files.
+- After editing files, generated surfaces (`skills/references.md`, `plugins/registry.json`, client links) refresh via the owning build — never hand-edit generated files.
 - After editing any skill — add, rename, retire, or content change — run `/update-references` to sweep cites, then `/deep-review harness` on the touched scope; never skip either.
-- Domain work routes via `skills/CATALOG.md`; this file covers lifecycle moments only.
+- Domain work routes via `skills/references.md`; this file covers lifecycle moments only.
 
 ## Writing
 

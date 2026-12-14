@@ -34,5 +34,6 @@
   "show_hints": false,
   "theme_auto_detect": "always",
   "legacy_terminal": true,
-  "process_model": "daemon"
+  "process_model": "daemon",
+  "disable_osc": false
 }
