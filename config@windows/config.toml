@@ -442,9 +442,13 @@ git_email = "newkubise@gmail.com"
 
 # Encrypted history: files that legitimately contain key-like lines (env refs,
 # placeholders) are stored as age ciphertext; the working files stay plaintext.
-# Identity: ~/.ssh/id_ed25519 (no passphrase). Add a recovery recipient later.
+# Identities: ~/.ssh/id_ed25519 (primary) + ~/.ssh/id_ed25519_recovery (recovery —
+# private key must live off this machine: password manager or another device).
 [history.encryption]
-recipients = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIILut7f/gaJdn4QhkifTdkzQIZffjQn3qrNSowVKlHYz newkubise@gmail.com"]
+recipients = [
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIILut7f/gaJdn4QhkifTdkzQIZffjQn3qrNSowVKlHYz newkubise@gmail.com",
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB2nd+7ydhOo7qS0XcXOtqJIvsPT8YEDH1xDFRkMJjZ4 harness-dotfiles-recovery",
+]
 
 # Dotfiles tracked in place (history only, never deployed). Each entry is
 # scoped to this OS via `variants` so Windows and WSL keep separate contents

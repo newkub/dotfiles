@@ -63,32 +63,22 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{5facf867-50bb-4169-8beb-f0c51790f1e0}",
+					"sessionId" : "{c824469f-0f43-4169-b2ef-a68506c2b13b}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
 				},
 				{
-					"action" : "newTab",
-					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
-					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{ed35d4be-25ca-47d7-a59c-28e3e5a44b6f}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "PowerShell"
+					"action" : "renameTab",
+					"title" : "devin.exe: unknown"
 				},
 				{
-					"action" : "newTab",
-					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
-					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{7cddae16-662c-42dd-91c7-ca7f3a66ce17}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "PowerShell"
+					"action" : "focusPane",
+					"id" : 0
 				},
 				{
 					"action" : "switchToTab",
-					"index" : 0
+					"index" : 1
 				}
 			]
 		}

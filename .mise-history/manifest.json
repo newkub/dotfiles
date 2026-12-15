@@ -1860,6 +1860,7 @@
   ],
   "exclude": [],
   "recipients": [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB2nd+7ydhOo7qS0XcXOtqJIvsPT8YEDH1xDFRkMJjZ4 harness-dotfiles-recovery",
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIILut7f/gaJdn4QhkifTdkzQIZffjQn3qrNSowVKlHYz newkubise@gmail.com"
   ],
   "permissions": {}

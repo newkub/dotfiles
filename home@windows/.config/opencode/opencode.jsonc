@@ -170,6 +170,14 @@
       ],
       "enabled": true
     },
+    "geetree": {
+      "type": "local",
+      "command": [
+        "geetree",
+        "--mcp"
+      ],
+      "enabled": true
+    },
     "iconify": {
       "type": "local",
       "command": [
