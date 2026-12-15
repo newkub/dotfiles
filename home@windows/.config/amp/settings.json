@@ -1,10 +1,242 @@
 {
   "amp.mcpServers": {
-    "browse": {
-      "command": "C:\\Users\\Veerapong\\.local\\bin\\browse.exe",
+    "ast-grep": {
+      "command": "ast-grep-mcp-server"
+    },
+    "aws": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "awslabs.aws-api-mcp-server==1.6.0",
+        "awslabs.aws-api-mcp-server"
+      ]
+    },
+    "chrome-devtools": {
+      "command": "bunx",
+      "args": [
+        "chrome-devtools-mcp"
+      ]
+    },
+    "cloudflare-api": {
+      "url": "https://mcp.cloudflare.com/mcp"
+    },
+    "cloudflare-docs": {
+      "url": "https://docs.mcp.cloudflare.com/mcp"
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "crw": {
+      "command": "bunx",
+      "args": [
+        "crw-mcp"
+      ],
+      "env": {
+        "CRW_BROWSER_PATH": "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe"
+      }
+    },
+    "deepwiki": {
+      "url": "https://mcp.deepwiki.com/mcp"
+    },
+    "drawdy": {
+      "url": "https://mcp.drawdy.io/mcp"
+    },
+    "e2e": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "e2e",
+        "mcp"
+      ]
+    },
+    "eagle-mcp": {
+      "command": "node",
+      "args": [
+        "C:/Users/Veerapong/AppData/Roaming/Eagle/Plugins/mcp-server/modules/mcp-proxy.js"
+      ]
+    },
+    "gcp": {
+      "command": "bunx",
+      "args": [
+        "mcp-remote",
+        "https://cloudcli.googleapis.com/mcp"
+      ]
+    },
+    "gcp-bigquery": {
+      "command": "bunx",
+      "args": [
+        "mcp-remote",
+        "https://bigquery.googleapis.com/mcp"
+      ]
+    },
+    "gcp-run": {
+      "command": "bunx",
+      "args": [
+        "mcp-remote",
+        "https://run.googleapis.com/mcp"
+      ]
+    },
+    "gcp-storage": {
+      "command": "bunx",
+      "args": [
+        "mcp-remote",
+        "https://storage.googleapis.com/storage/mcp"
+      ]
+    },
+    "gcp-tasks": {
+      "command": "bunx",
+      "args": [
+        "mcp-remote",
+        "https://tasksmcp.googleapis.com/mcp/v1",
+        "--static-oauth-client-info",
+        "{\"client_id\":\"${GOOGLE_TASKS_CLIENT_ID}\",\"client_secret\":\"${GOOGLE_TASKS_CLIENT_SECRET}\"}",
+        "--authorize-param",
+        "access_type=offline",
+        "--authorize-param",
+        "prompt=consent"
+      ]
+    },
+    "iconify": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "iconify-mcp-server"
+      ]
+    },
+    "linear": {
+      "command": "bunx",
+      "args": [
+        "mcp-remote",
+        "https://mcp.linear.app/mcp"
+      ]
+    },
+    "maestro": {
+      "command": "maestro",
       "args": [
         "mcp"
       ]
+    },
+    "marked": {
+      "url": "https://marked.dev/api/mcp"
+    },
+    "mcp-for-blender": {
+      "command": "uvx",
+      "args": [
+        "mcp-for-blender"
+      ]
+    },
+    "mise": {
+      "command": "C:/Users/Veerapong/scoop/apps/mise/current/bin/mise.exe",
+      "args": [
+        "mcp"
+      ]
+    },
+    "obscura": {
+      "command": "obscura",
+      "args": [
+        "mcp"
+      ]
+    },
+    "ollaya": {
+      "command": "ollaya",
+      "args": [
+        "mcp"
+      ]
+    },
+    "openscreen": {
+      "command": "C:/Users/Veerapong/AppData/Local/Programs/Openscreen/Openscreen.exe",
+      "args": [
+        "mcp"
+      ]
+    },
+    "playwriter": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "playwriter"
+      ]
+    },
+    "probe": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "@probelabs/probe",
+        "mcp"
+      ]
+    },
+    "rust-mcp-filesystem": {
+      "command": "rust-mcp-filesystem",
+      "args": [
+        "D:/"
+      ]
+    },
+    "rust-mcp-server": {
+      "command": "rust-mcp-server"
+    },
+    "slidev": {
+      "command": "bunx",
+      "args": [
+        "slidev",
+        "mcp",
+        "slides.md"
+      ]
+    },
+    "stripe": {
+      "url": "https://mcp.stripe.com"
+    },
+    "supabase": {
+      "url": "https://mcp.supabase.com/mcp?read_only=true"
+    },
+    "os-mcp": {
+      "command": "bun",
+      "args": [
+        "D:/harness/mcp/os-mcp/src/main.ts"
+      ]
+    },
+    "telegram": {
+      "command": "bunx",
+      "args": [
+        "telegram-api-mcp"
+      ],
+      "env": {
+        "TELEGRAM_BOT_TOKEN": "${TELEGRAM_BOT_TOKEN}"
+      }
+    },
+    "tldraw": {
+      "url": "https://mcp.tldraw.com/mcp"
+    },
+    "windows-mcp": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.14",
+        "windows-mcp",
+        "serve"
+      ]
+    },
+    "workos": {
+      "url": "https://mcp.workos.com/mcp"
+    },
+    "github-mcp": {
+      "command": "bun",
+      "args": [
+        "D:/harness/mcp/github-mcp/src/main.ts"
+      ]
+    },
+    "harness-mcp": {
+      "command": "bun",
+      "args": [
+        "D:/harness/mcp/harness-mcp/src/main.ts"
+      ]
+    },
+    "wrikka-git-mcp": {
+      "command": "bun",
+      "args": [
+        "D:/harness/mcp/git-mcp/src/main.ts"
+      ]
+    },
+    "posthog": {
+      "url": "https://mcp.posthog.com/mcp"
     }
   }
 }

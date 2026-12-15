@@ -75,7 +75,10 @@
     "context7": {
       "type": "remote",
       "url": "https://mcp.context7.com/mcp",
-      "enabled": true
+      "enabled": true,
+      "headers": {
+        "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
+      }
     },
     "crw": {
       "type": "local",
@@ -149,6 +152,21 @@
         "bunx",
         "mcp-remote",
         "https://storage.googleapis.com/storage/mcp"
+      ],
+      "enabled": true
+    },
+    "gcp-tasks": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "mcp-remote",
+        "https://tasksmcp.googleapis.com/mcp/v1",
+        "--static-oauth-client-info",
+        "{\"client_id\":\"${GOOGLE_TASKS_CLIENT_ID}\",\"client_secret\":\"${GOOGLE_TASKS_CLIENT_SECRET}\"}",
+        "--authorize-param",
+        "access_type=offline",
+        "--authorize-param",
+        "prompt=consent"
       ],
       "enabled": true
     },
@@ -281,7 +299,7 @@
       "type": "local",
       "command": [
         "bun",
-        "D:\\harness/mcp/os-mcp/src/main.ts"
+        "D:/harness/mcp/os-mcp/src/main.ts"
       ],
       "enabled": true
     },
@@ -315,6 +333,35 @@
     "workos": {
       "type": "remote",
       "url": "https://mcp.workos.com/mcp",
+      "enabled": true
+    },
+    "github-mcp": {
+      "type": "local",
+      "command": [
+        "bun",
+        "D:/harness/mcp/github-mcp/src/main.ts"
+      ],
+      "enabled": true
+    },
+    "harness-mcp": {
+      "type": "local",
+      "command": [
+        "bun",
+        "D:/harness/mcp/harness-mcp/src/main.ts"
+      ],
+      "enabled": true
+    },
+    "wrikka-git-mcp": {
+      "type": "local",
+      "command": [
+        "bun",
+        "D:/harness/mcp/git-mcp/src/main.ts"
+      ],
+      "enabled": true
+    },
+    "posthog": {
+      "type": "remote",
+      "url": "https://mcp.posthog.com/mcp",
       "enabled": true
     }
   }

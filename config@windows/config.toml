@@ -410,6 +410,7 @@ node = "26.13.0"
 "github:skwir-org/skwir" = "latest"
 "github:rokartur/rscode" = "latest"
 opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
+jactionlint = { version = "latest", workflow = "release.yaml" }
 [tools."github:igor-gregori/driveleaf"]
 version = "latest"
 asset_pattern = "Driveleaf_*_x64-portable.exe"
