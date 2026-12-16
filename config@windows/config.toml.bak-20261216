@@ -1,0 +1,631 @@
+[tasks.update-all]
+description = "update all tools"
+shell = "pwsh -NoProfile -Command"
+run = '''
+$ErrorActionPreference = "Continue"
+$ProgressPreference = "SilentlyContinue"
+$script:failed = 0
+$env:PATH = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:PATH"
+
+function Strip-Ansi ($text) {
+    $text -replace '\x1b\[[0-9;]*m', ''
+}
+
+function Step ($name, $scriptblock) {
+    Write-Host "`n[update-all] $name" -ForegroundColor Cyan
+    try {
+        $lastExit = 0
+        $output = & $scriptblock 2>&1
+        $lastExit = $LASTEXITCODE
+        if ($lastExit -ne 0) { throw "exit code $lastExit" }
+        $output | ForEach-Object { Write-Host "  $_" }
+        Write-Host "  OK" -ForegroundColor Green
+    } catch {
+        Write-Host "  FAIL: $_" -ForegroundColor Red
+        $script:failed++
+    }
+}
+
+function Test-Admin {
+    $p = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
+    $p.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+Step "winget sources" {
+    $ok = $true
+    winget source update --name msstore; if ($LASTEXITCODE -ne 0) { $ok = $false }
+    winget source update --name winget; if ($LASTEXITCODE -ne 0) { $ok = $false }
+    winget source update --name winget-font; if ($LASTEXITCODE -ne 0) { $ok = $false }
+    if (-not $ok) { exit 1 }
+}
+
+Step "scoop" {
+    scoop update | ForEach-Object { Write-Host "  $_" }
+    if ($LASTEXITCODE -ne 0) { throw }
+
+    scoop hold mise | ForEach-Object { Write-Host "  $_" }
+
+    $outdated = (scoop status 6>&1 | Out-String -Stream) |
+        ForEach-Object { Strip-Ansi $_ } |
+        Select-String '^(?!Name|----|\s*$)([^\s]+)' |
+        ForEach-Object { $_.Matches.Groups[1].Value } |
+        Sort-Object -Unique
+
+    foreach ($pkg in $outdated) {
+        if ($pkg -eq 'mise') {
+            Write-Host "  skip $pkg (held/self-managed)" -ForegroundColor Yellow
+            continue
+        }
+        Write-Host "  update $pkg"
+        try {
+            $out = scoop update $pkg 2>&1
+            $out | ForEach-Object { Write-Host "    $_" }
+            if ($LASTEXITCODE -ne 0) { throw }
+            Write-Host "    OK" -ForegroundColor Green
+        } catch {
+            Write-Host "    FAIL: $_" -ForegroundColor Red
+            $script:failed++
+        }
+    }
+}
+
+Step "winget" {
+    $wingetSkip = @(
+        'BandicamCompany.Bandicam',
+        'BandicamCompany.Bandicut',
+        'Chocolatey.Chocolatey',
+        'Microsoft.Edge'
+    )
+    foreach ($id in $wingetSkip) {
+        winget pin add --id $id 2>&1 | ForEach-Object { Write-Host "  pin: $_" }
+        $null = $LASTEXITCODE
+    }
+    winget upgrade --all --accept-source-agreements --accept-package-agreements
+}
+
+Step "bun" { bun update -g }
+Step "npm" { npm update -g }
+Step "pnpm" {
+    if (Get-Command pnpm -ErrorAction SilentlyContinue) { pnpm update -g } else { Write-Host "  pnpm not installed, skipping" -ForegroundColor Yellow; $LASTEXITCODE = 0 }
+}
+
+Step "pip" {
+    python -m pip install --upgrade pip
+    if ($LASTEXITCODE -ne 0) { throw }
+    python -m pip_review --auto
+}
+
+Step "uv" { uv tool upgrade --all }
+
+Step "pipx" {
+    if (Get-Command pipx -ErrorAction SilentlyContinue) {
+        pipx upgrade-all
+    } else {
+        Write-Host "  pipx not installed, skipping" -ForegroundColor Yellow
+        $LASTEXITCODE = 0
+    }
+}
+
+Step "choco" {
+    if (Test-Admin) {
+        choco upgrade all -y
+    } else {
+        Write-Host "  not admin, skipping choco" -ForegroundColor Yellow
+        $LASTEXITCODE = 0
+    }
+}
+
+Step "cargo" {
+    if (-not (Get-Command cargo-install-update -ErrorAction SilentlyContinue)) {
+        if (Get-Command cargo-binstall -ErrorAction SilentlyContinue) {
+            cargo-binstall cargo-update -y
+        } else {
+            cargo install cargo-update
+        }
+    }
+    cargo install-update -a
+}
+
+Step "wsl" {
+    if (Test-Admin -and (Get-Command wsl -ErrorAction SilentlyContinue)) {
+        wsl --update
+    } else {
+        Write-Host "  skip wsl (not admin or not installed)" -ForegroundColor Yellow
+        $LASTEXITCODE = 0
+    }
+}
+
+Step "mise tools" { mise upgrade }
+Step "mise prune" { mise prune --yes }
+Step "mise reshim" { mise reshim }
+Step "mise self-update" { mise self-update -y }
+
+Step "rustup" { rustup update stable }
+Step "gh extensions" { gh extension upgrade --all }
+Step "program-export" { mise run program-export }
+Step "skills" {
+    skills update
+    skills update -g
+}
+
+Write-Host "`n[update-all] completed with $failed failure(s)" -ForegroundColor $(if ($failed -eq 0) { 'Green' } else { 'Red' })
+exit $failed
+'''
+
+
+[tasks.cleanup]
+description = "clean development artifacts and caches"
+shell = "pwsh -NoProfile -Command"
+run = '''
+$ErrorActionPreference = "Continue"
+devp run -y
+scoop cleanup *
+scoop cache rm *
+bun pm cache rm
+npm cache clean --force
+if (Get-Command pnpm -ErrorAction SilentlyContinue) { pnpm store prune } else { Write-Host "  skip pnpm (not installed)" }
+# uv cache is locked by running uv-tool MCP servers (mcp-for-blender etc.);
+# stop them first - they respawn on the next MCP call. prune keeps in-use
+# venvs, clean would delete them outright.
+Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('uv.exe','uvx.exe') -or ($_.ExecutablePath -and $_.ExecutablePath -match 'uv\\cache') } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+uv cache prune --force
+python -m pip cache purge
+mise cache clear
+mise prune --yes
+# compact VHD/VHDX (self-elevates via UAC)
+mise run vhd:optimize
+'''
+
+[tasks.program-list]
+description = "list installed programs"
+shell = "pwsh -Command"
+run = '& { function Show-Section ($title, $script, $limit = 0) { Write-Host "`n=== $title ===" -ForegroundColor Cyan; try { $out = & $script 2>$null } catch { $out = $null }; if (-not $out) { Write-Host "  no output / not installed" -ForegroundColor Yellow } else { $lines = @($out); $total = $lines.Count; if ($limit -gt 0 -and $total -gt $limit) { $lines | Select-Object -First $limit | Out-Host; Write-Host "  ... $total lines total, showing first $limit" -ForegroundColor Gray } else { $lines | Out-Host; Write-Host "  $total lines" -ForegroundColor Gray } } }; Show-Section "Scoop" { scoop list }; Show-Section "Mise" { mise list }; Show-Section "Bun" { bun pm ls -g }; Show-Section "npm" { npm list -g --depth=0 }; Show-Section "pnpm" { pnpm list -g }; Show-Section "uv" { uv tool list }; Show-Section "pip" { python -m pip list }; Show-Section "winget" { winget list } 50; Show-Section "gh" { gh extension list } }'
+
+[tasks.program-export]
+description = "Export installed programs (winget/scoop/mise) into tracked ~/.config/machine/"
+shell = "pwsh -NoProfile -Command"
+run = '''
+$env:PATH = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:PATH"
+$dir = "$env:USERPROFILE\.config\machine"
+New-Item -ItemType Directory -Path $dir -Force | Out-Null
+winget export -o "$dir\winget-packages.json" --accept-source-agreements
+if (Get-Command scoop -ErrorAction SilentlyContinue) { scoop list | Out-File "$dir\scoop-packages.txt" -Encoding utf8 }
+mise list | Out-File "$dir\mise-tools.txt" -Encoding utf8
+Write-Host "[program-export] wrote $dir" -ForegroundColor Green
+'''
+
+[tasks.restore-programs]
+description = "Restore programs from ~/.config/machine inventories (winget import + scoop install + mise install)"
+shell = "pwsh -NoProfile -Command"
+run = '''
+$env:PATH = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:PATH"
+$dir = "$env:USERPROFILE\.config\machine"
+$ErrorActionPreference = "Continue"
+
+if (Test-Path "$dir\winget-packages.json") {
+    Write-Host "`n[restore] winget import" -ForegroundColor Cyan
+    winget import -i "$dir\winget-packages.json" --accept-source-agreements --accept-package-agreements
+    if ($LASTEXITCODE -ne 0) { Write-Host "  winget import had failures (some packages are not exportable)" -ForegroundColor Yellow }
+} else { Write-Host "`n[restore] no winget-packages.json, skipping" -ForegroundColor Yellow }
+
+if ((Test-Path "$dir\scoop-packages.txt") -and (Get-Command scoop -ErrorAction SilentlyContinue)) {
+    Write-Host "`n[restore] scoop install" -ForegroundColor Cyan
+    $names = Get-Content "$dir\scoop-packages.txt" | Where-Object { $_ -match '^\S' -and $_ -notmatch '^\s*-{3,}' -and ($_ -split '\s+')[0] -ne 'Name' } | ForEach-Object { ($_ -split '\s+')[0] } | Sort-Object -Unique
+    foreach ($pkg in $names) {
+        Write-Host "  scoop install $pkg"
+        scoop install $pkg
+        if ($LASTEXITCODE -ne 0) { Write-Host "    FAIL $pkg" -ForegroundColor Red }
+    }
+} else { Write-Host "`n[restore] scoop list missing or scoop not installed, skipping" -ForegroundColor Yellow }
+
+Write-Host "`n[restore] mise install" -ForegroundColor Cyan
+mise install
+
+Write-Host "`n[restore] done - reinstall apps that were not exportable manually (see winget-packages.json warnings)" -ForegroundColor Green
+'''
+
+[tasks.fix-windows]
+description = "repair Windows system files and reset broken Store apps (self-elevates via UAC)"
+shell = "pwsh -NoProfile -Command"
+run = '''
+Start-Process pwsh -Verb RunAs -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','D:\fix-admin.ps1'
+'''
+
+[tasks."vhd:optimize"]
+description = "Scan, select, and compact VHD/VHDX files"
+dir = "C:/Users/Veerapong/.config/mise"
+run = "pwsh -NoProfile -File scripts/Optimize-VirtualDisks.ps1 -Optimize"
+
+[env]
+# *_API_KEY vars live in config.local.toml (machine-local, not captured by
+# dotfiles history) so the tracked config snapshot stays free of key names.
+SCCACHE_DIR = "D:\\.cache\\sccache"
+MISE_INSTALLS_DIR = "D:\\mise"
+
+[tools]
+watchexec = "latest"
+cargo-binstall = "latest"
+docker-compose = "latest"
+rush = "latest"
+bat = "latest"
+bottom = "latest"
+dua = "latest"
+duf = "latest"
+fd = "latest"
+fzf = "latest"
+gitleaks = "latest"
+gitui = "latest"
+glow = "latest"
+hyperfine = "latest"
+uv = "latest"
+yazi = "latest"
+ttyd = "latest"
+edit = "latest"
+task = "latest"
+television = "latest"
+rg = "latest"
+zig = "latest"
+rust = { version = "latest", mr_boxington = true }
+act = "latest"
+gh = "latest"
+oxker = "latest"
+zoxide = "latest"
+atuin = "latest"
+helix = "latest"
+python = "latest"
+jq = "latest"
+yq = "latest"
+helm = "latest"
+k9s = "latest"
+kubectl = "latest"
+terraform = "latest"
+gitu = "latest"
+git-lfs = "latest"
+dotenv-linter = "latest"
+sccache = "latest"
+ast-grep = "latest"
+starship = "latest"
+viteplus = "latest"
+bun = "latest"
+mr-boxington = "latest"
+amp = "latest"
+cowsay = "latest"
+"npm:@antfu/ni" = "latest"
+"npm:@shikijs/cli" = "latest"
+"npm:actions-up" = "latest"
+"npm:agent-browser" = "latest"
+"npm:changelogen" = "latest"
+"npm:giget" = "latest"
+"npm:gifify" = "latest"
+"npm:jscpd" = "latest"
+"npm:rimraf" = "latest"
+"npm:playwriter" = "latest"
+"npm:rumdl" = "latest"
+"npm:skills" = "latest"
+"npm:vercel" = "latest"
+"aqua:eza-community/eza" = "latest"
+"cargo:xh" = "latest"
+"cargo:ast-grep-mcp" = "latest"
+"cargo:rust-mcp-filesystem" = "latest"
+"cargo:elio" = "latest"
+"npm:npkill" = "latest"
+hk = "latest"
+lefthook = "latest"
+worktrunk = "latest"
+longbridge-terminal = "latest"
+stripe = "latest"
+yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
+cmake = "4.4.3"
+"npm:lighthouse" = "latest"
+usage = "latest"
+"npm:crw-mcp" = "latest"
+"github:us/crw" = "latest"
+"github:aubepkg/aube" = "latest"
+"npm:taze" = "latest"
+kotlin = { version = "latest", asset_pattern = "kotlin-compiler-*.zip", bin_path = "kotlinc/bin" }
+portless = "latest"
+rust-analyzer = "latest"
+supabase = "latest"
+sqlite = "latest"
+onefetch = "latest"
+broot = { version = "latest", bin_path = '{{ arch(x64="x86_64", arm64="aarch64") }}-{{ os(macos="apple-darwin", linux="unknown-linux-gnu", windows="pc-windows-gnu") }}' }
+superfile = "latest"
+delta = "latest"
+infisical = { version = "latest", asset_pattern = "cli_{{ version }}_{{ os(macos='darwin') }}_{{ arch(x64='amd64') }}.tar.gz" }
+wrangler = { version = "latest", allow_builds = ["esbuild", "sharp", "workerd"] }
+cloudflared = "latest"
+"npm:@usebruno/cli" = "latest"
+maestro = "latest"
+java = "latest"
+"github:vicanso/zedis" = "latest"
+"github:jholhewres/devpit" = "latest"
+"aqua:rhysd/actionlint" = "latest"
+"github:yannh/kubeconform" = "latest"
+podman-tui = "latest"
+podman = { version = "latest", rename_exe = "podman-remote" }
+"github:dedene/raindrop-cli" = "latest"
+"npm:ctx7" = "latest"
+"npm:druk" = "latest"
+"npm:knip" = "latest"
+"npm:madge" = "latest"
+"github:trycua/cua" = "latest"
+"npm:tsrs" = "latest"
+grex = "latest"
+"github:pvolok/dekit" = "latest"
+"github:h4ckf0r0day/obscura" = "latest"
+"github:jimmystridh/rloc" = "latest"
+"github:Kampfkarren/selene" = "latest"
+"github:dalance/procs" = "latest"
+"github:zizmorcore/zizmor" = "latest"
+"github:taiki-e/cargo-llvm-cov" = "latest"
+"github:Life-Experimentalist/dev-prune" = "latest"
+"npm:git-split-diffs" = "latest"
+"cargo:open" = "latest"
+"cargo:rloc" = "latest"
+"cargo:rmz" = "latest"
+"cargo:cargo-fframes" = "latest"
+"npm:@slidev/cli" = "latest"
+"npm:@slidev/theme-default" = "latest"
+"npm:@mcpjam/inspector" = "latest"
+"github:ollaya-dev/ollaya" = "latest"
+"github:Helvesec/rmux" = "latest"
+"github:ctxrs/ctx" = "latest"
+herdr = "latest"
+"github:rust-mcp-stack/rust-mcp-filesystem" = "latest"
+"npm:agent-desktop" = "latest"
+"github:cmzy/geetree" = "latest"
+"npm:@biomejs/biome" = "latest"
+shellcheck = "latest"
+"github:HenryZhang-ZHY/dowse" = "latest"
+"github:Ray-lea/Argus" = "latest"
+"github:dstrml/wu" = "latest"
+nu = "latest"
+imagemagick = "latest"
+poppler = "latest"
+make = "latest"
+"github:vibex-ai/vibex" = "latest"
+ffmpeg = "latest"
+gallery-dl = "latest"
+"github:wainmann/agent-manager" = "latest"
+"github:herdrdev/herdr" = "latest"
+powershell = "latest"
+"npm:@opencode/browse" = "latest"
+"npm:screen-relay" = "latest"
+pitchfork = { version = "latest", workflow = "release.yml@refs/heads/main" }
+kingfisher = "2.20.0"
+vp = "1.8.0"
+"github:chojs23/concord" = "latest"
+"cargo:cargo-edit" = "latest"
+"cargo:cargo-nextest" = "latest"
+"cargo:cargo-update" = "latest"
+"cargo:wasm-bindgen-cli" = "latest"
+"cargo:rust-mcp-server" = "latest"
+clang = "latest"
+"github:longbridge/nsh" = "0.7.2"
+"github:elio-fm/elio" = "latest"
+lychee = "latest"
+"github:rediff-app/rediff" = "latest"
+node = "26.13.0"
+"github:multica-ai/multica" = "latest"
+"github:skwir-org/skwir" = "latest"
+"github:rokartur/rscode" = "latest"
+opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
+jactionlint = { version = "latest", workflow = "release.yaml" }
+"github:flectar/mail" = "latest"
+[tools."github:igor-gregori/driveleaf"]
+version = "latest"
+asset_pattern = "Driveleaf_*_x64-portable.exe"
+
+
+
+
+
+[settings]
+env_shell_expand = true
+auto_install = true
+windows_shim_mode = "exe"
+experimental = true
+minimum_release_age = "0"
+[settings.npm]
+bun = true
+
+# mise's built-in plaintext scan flags env-var refs and placeholder values
+# (e.g. "${VAR}", "YOUR_TOKEN") as secrets. All real credentials are untracked;
+# the gitleaks gate in the dotfiles:sync task remains the real secret check.
+[settings.history]
+allow_plaintext_history = true
+
+# History checkpoint commits are created by mise, not git — the author name is
+# fixed to "mise"; git_email controls the author/committer email so GitHub can
+# attribute the commits to this account.
+[history]
+git_email = "newkubise@gmail.com"
+
+# Encrypted history: files that legitimately contain key-like lines (env refs,
+# placeholders) are stored as age ciphertext; the working files stay plaintext.
+# Identities: ~/.ssh/id_ed25519 (primary) + ~/.ssh/id_ed25519_recovery (recovery —
+# private key must live off this machine: password manager or another device).
+[history.encryption]
+recipients = [
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIILut7f/gaJdn4QhkifTdkzQIZffjQn3qrNSowVKlHYz newkubise@gmail.com",
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB2nd+7ydhOo7qS0XcXOtqJIvsPT8YEDH1xDFRkMJjZ4 harness-dotfiles-recovery",
+]
+
+# Dotfiles tracked in place (history only, never deployed). Each entry is
+# scoped to this OS via `variants` so Windows and WSL keep separate contents
+# at the same repo path. Secrets/state dirs are deliberately absent.
+[dotfiles]
+"~/.aicommitrc.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.bash_profile" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.bashrc" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.bunfig.toml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.better-commits.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/agent-tui" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
+"~/.config/amp" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/broot" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/cli-git" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/cligit" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/agents" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/atuin" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/devin/config.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/fish" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/ghostty" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/gh-dash" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/git" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/graphite" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/kilo" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/lsd" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/medusa" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/machine" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/micro/bindings.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/mise" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/opencode" = { mode = "track", exclude = ["service.json", "node_modules", "package-lock.json"], variants = [{ os = "windows" }] }
+"~/.config/posting" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/search" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/scoop" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/starship" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/starship.toml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/stripe" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/tanstack" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/thclaws" = { mode = "track", exclude = ["secrets.json"], variants = [{ os = "windows" }] }
+"~/.config/waveterm" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/wezterm" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/winfetch" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/workos" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.czrc" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.default_gitignore" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.dotfile-manager.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.gitconfig" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.inshellisenserc" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.kogit.config.ts" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
+"~/.nirc" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.nuxtrc" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.opencode.toml" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
+"~/.open-google-config.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.open-web-from-cli.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.oxrc" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.shinit" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.taskbook.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.wslconfig" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.wezterm.lua" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.zoxide.nu" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState" = { mode = "track", variants = [{ os = "windows" }], include = ["settings.json", "state.json"] }
+"~/AppData/Roaming/nushell" = { mode = "track", exclude = ["vendor"], variants = [{ os = "windows" }], include = ["*.nu"] }
+"~/Documents/PowerShell" = { mode = "track", exclude = ["Modules"], variants = [{ os = "windows" }], include = ["*.ps1", "*.psm1"] }
+"~/computer-cleanup.config.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/settings.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/wcleanup.config.json" = { mode = "track", variants = [{ os = "windows" }] }
+
+# --- misc dot paths ---
+"~/.opencommit" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
+"~/.bun/install/global/package.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.codeium/windsurf/memories" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/containers" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Local/rio/config.toml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/helix" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/yazi" = { mode = "track", exclude = ["state"], variants = [{ os = "windows" }] }
+
+# --- CLI configs: agent CLIs ---
+"~/.agent-tui/config.json" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
+"~/.claude/CLAUDE.md" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.codex/AGENTS.md" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.codex/config.toml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.codex/hooks.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.continue" = { mode = "track", exclude = ["auth.json", "dev_data", "index", "logs", "sessions", "types", "input_history.json", ".onboarding_complete", "*.sqlite*"], variants = [{ os = "windows" }] }
+"~/.copilot/config.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.copilot/settings.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.copilot/permissions-config.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.copilot/copilot-instructions.md" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.devin/argv.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.gemini/GEMINI.md" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.gemini/config" = { mode = "track", exclude = ["projects"], variants = [{ os = "windows" }] }
+"~/.gemini/settings.json" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
+"~/.grok/config.toml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.grok/hooks" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.jcode/keymap-snapshot.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.jcode/mcp.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.kiro/argv.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.kiro/steering" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.qodersec/config.yaml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.quokka/config.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.semgrep/settings.yml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.skilld" = { mode = "track", exclude = ["embeddings.db", "repos", "references"], variants = [{ os = "windows" }] }
+"~/.stakpak/config.toml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.storybook/settings.json" = { mode = "track", variants = [{ os = "windows" }] }
+
+# --- CLI configs: terminal / editor / misc tools ---
+"~/.crossnote" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.git-assistance/git-assistance.config.ts" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.look" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.logseq" = { mode = "track", exclude = ["graphs"], variants = [{ os = "windows" }] }
+"~/.promptfoo/promptfoo.yaml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/alacritty/alacritty.toml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/agent-terminal/config.toml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/agent-tui/config.toml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/bottom/bottom.toml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/devin/config.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/devin/mcp_config.json" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
+"~/AppData/Roaming/devin/User/keybindings.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/devin/User/settings.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/devin/User/tasks.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/himalaya/config.toml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/slumber/config.yml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/terminalizer/config.yml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/Zed/AGENTS.md" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/Zed/settings.json" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
+"~/AppData/Roaming/com.vercel.cli/Data/config.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Local/glow/Config/glow.yml" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Local/GitKrakenCLI/gk.cfg" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Brave Apps" = { mode = "track", variants = [{ os = "windows" }] }
+"~/.config/browse/settings.json" = { mode = "track", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/GitHub CLI" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
+"~/.config/context7/credentials.json" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
+
+[tasks.dotfiles-status]
+description = "Show dotfiles tracking status"
+run = "mise dotfiles status"
+
+[tasks."dotfiles:sync"]
+description = "Secret-scan pending dotfiles checkpoints, then sync to origin (blocks on leaks)"
+shell = "pwsh -NoProfile -Command"
+run = '''
+$repo = "C:\Users\Veerapong\.local\state\mise\history\repo.git"
+$gitleaks = (Get-Command gitleaks -ErrorAction SilentlyContinue).Source
+if (-not $gitleaks) { Write-Host "gitleaks not found - install with: mise use -g gitleaks" -ForegroundColor Red; exit 1 }
+Write-Host "[dotfiles:sync] scanning unpushed checkpoints with gitleaks..." -ForegroundColor Cyan
+& $gitleaks git $repo --log-opts="origin/main..HEAD" --redact --exit-code 1
+if ($LASTEXITCODE -ne 0) { Write-Host "[dotfiles:sync] BLOCKED: possible secrets in pending checkpoints - review before syncing" -ForegroundColor Red; exit 1 }
+Write-Host "[dotfiles:sync] clean - syncing" -ForegroundColor Green
+mise dot sync
+'''
+
+[tasks.save-terminal-session]
+description = "Snapshot open terminal sessions (agent CLIs and shells) and write a Desktop restore launcher"
+shell = "pwsh -NoProfile -Command"
+run = '''
+$desktop = [Environment]::GetFolderPath('Desktop')
+$terminalNames = @(
+    'WindowsTerminal', 'wt', 'wezterm-gui', 'alacritty', 'kitty',
+    'powershell', 'pwsh', 'cmd', 'bash', 'nu', 'fish',
+    'devin', 'qoder', 'codex', 'claude', 'gemini', 'kilo', 'opencode', 'amp'
+)
+$sessions = Get-Process |
+    Where-Object { $terminalNames -contains $_.ProcessName } |
+    Sort-Object -Property Path -Unique |
+    ForEach-Object { [pscustomobject]@{ Name = $_.ProcessName; Title = $_.MainWindowTitle; Path = $_.Path } }
+$apps = Get-Process |
+    Where-Object { $_.MainWindowTitle -and $_.Path -and $_.Path -notlike "$env:SystemRoot*" } |
+    Sort-Object -Property Path -Unique |
+    ForEach-Object { [pscustomobject]@{ Name = $_.ProcessName; Title = $_.MainWindowTitle; Path = $_.Path } }
+$stamp = Get-Date -Format 'yyyy-MM-dd HH:mm'
+$lines = @("# Terminal session snapshot $stamp", "# $($sessions.Count) terminal/agent process(es), $($apps.Count) window(s) total", "")
+foreach ($a in $sessions) {
+    $p = $a.Path -replace "'", "''"
+    $lines += "Start-Process -FilePath '$p'"
+}
+$ps1 = Join-Path $desktop 'terminal-session-restore.ps1'
+$lines | Set-Content -Path $ps1 -Encoding utf8
+$bat = Join-Path $desktop 'Restore Terminal Session.bat'
+Set-Content -Path $bat -Encoding ascii -Value "@echo off`r`npwsh -NoProfile -ExecutionPolicy Bypass -File `"$ps1`""
+Write-Host "[save-terminal-session] $($sessions.Count) terminal session(s) -> $bat" -ForegroundColor Green
+'''

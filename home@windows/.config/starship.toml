@@ -2,11 +2,15 @@ command_timeout = 10000
 scan_timeout = 400
 
 format = """\
-${os}${env_var.STARSHIP_SHELL}\
+${os}${env_var.USER}${env_var.STARSHIP_SHELL}\
 $directory$git_branch$line_break$character"""
 
+[env_var.USER]
+format = "[$env_value]($style) "
+style = "bold yellow"
+
 [env_var.STARSHIP_SHELL]
-format = "[󰆍 $env_value]($style) "
+format = "[$env_value]($style) "
 style = "bold cyan"
 
 [os]
@@ -15,12 +19,12 @@ style = "bold blue"
 disabled = false
 
 [os.symbols]
-Arch = "󰣇 "
-Linux = "󰌽 "
-Windows = "󰖳 "
+Arch = "Arch"
+Linux = "Linux"
+Windows = "Windows"
 
 [directory]
-format = "[󰉋 $path$read_only]($style) "
+format = "[$path$read_only]($style) "
 
 [git_branch]
 format = "[$symbol$branch]($style) "

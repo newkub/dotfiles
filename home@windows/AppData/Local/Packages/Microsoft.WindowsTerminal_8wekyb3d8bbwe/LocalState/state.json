@@ -19,7 +19,8 @@
 		"{f7f61e60-d3bb-55d1-a9e4-bbccf4b32615}",
 		"{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
 		"{38b83026-9604-52f6-aba1-1e85d554ae52}",
-		"{ae88ff30-40f9-5e4a-8662-3842bb586ed1}"
+		"{ae88ff30-40f9-5e4a-8662-3842bb586ed1}",
+		"{95ffbe1c-6897-5c3c-8978-f4e9745f6bec}"
 	],
 	"persistedWindowLayouts" :
 	[
@@ -37,14 +38,14 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{8986a3ec-e6f3-4289-8039-86b124ff1ffd}",
+					"sessionId" : "{039e7b64-ad9b-4e76-909e-65498e7ba3b4}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
 				},
 				{
 					"action" : "renameTab",
-					"title" : "devin.exe: review- skills \u0e0b\u0e49\u0e33\u0e0b\u0e49\u0e2d\u0e19\u0e01"
+					"title" : "devin.exe: \u26a0\ufe0f Process \"'C:\\Users\\Veerapong\\scoo"
 				},
 				{
 					"action" : "focusPane",
@@ -54,27 +55,27 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{ecea1c50-428d-4f87-98d2-8d9742167d7e}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "PowerShell"
-				},
-				{
-					"action" : "newTab",
-					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
-					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{c824469f-0f43-4169-b2ef-a68506c2b13b}",
+					"sessionId" : "{56710135-d7da-4502-a97f-0572aa18744e}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
 				},
 				{
 					"action" : "renameTab",
-					"title" : "devin.exe: unknown"
+					"title" : "devin.exe: at learn-english deep-refactor => deep-p"
 				},
 				{
 					"action" : "focusPane",
 					"id" : 0
+				},
+				{
+					"action" : "newTab",
+					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
+					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
+					"sessionId" : "{d484d7db-34e7-4009-9248-6fb0a1c6a64e}",
+					"startingDirectory" : "D:\\",
+					"suppressApplicationTitle" : false,
+					"tabTitle" : "PowerShell"
 				},
 				{
 					"action" : "switchToTab",
@@ -83,6 +84,6 @@
 			]
 		}
 	],
-	"settingsHash" : "d8eab3857671d839-01dd847fe1882615",
+	"settingsHash" : "b3946fec3501f17a-01dd8d3ae4068869",
 	"sshFolderGenerated" : false
 }

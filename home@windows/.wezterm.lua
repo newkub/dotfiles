@@ -13,7 +13,7 @@ local config = wezterm.config_builder()
 config.default_cwd = "D:\\"
 
 config.default_prog = {
-  "C:\\Users\\Veerapong\\scoop\\apps\\pwsh\\current\\pwsh.exe",
+  "D:\\mise\\powershell\\latest\\pwsh.exe",
 }
 
 -- =====================================
@@ -63,6 +63,11 @@ config.cursor_blink_rate = 0
 -- =====================================
 
 config.window_close_confirmation = "NeverPrompt"
+
+-- Close panes regardless of exit code (avoids "didn't exit cleanly" warning)
+-- when pwsh exits with code 1 (e.g. killed on window close or profile error)
+config.exit_behavior = "Close"
+config.clean_exit_codes = { 0, 1 }
 
 config.scrollback_lines = 10000
 
