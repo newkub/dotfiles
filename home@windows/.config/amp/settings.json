@@ -96,12 +96,6 @@
         "prompt=consent"
       ]
     },
-    "geetree": {
-      "command": "geetree",
-      "args": [
-        "--mcp"
-      ]
-    },
     "iconify": {
       "command": "bunx",
       "args": [

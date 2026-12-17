@@ -409,7 +409,6 @@ node = "26.13.0"
 "github:multica-ai/multica" = "latest"
 "github:skwir-org/skwir" = "latest"
 "github:rokartur/rscode" = "latest"
-opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
 jactionlint = { version = "latest", workflow = "release.yaml" }
 "github:flectar/mail" = "latest"
 [tools."github:igor-gregori/driveleaf"]

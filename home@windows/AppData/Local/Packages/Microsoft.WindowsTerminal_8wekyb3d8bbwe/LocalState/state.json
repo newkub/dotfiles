@@ -38,48 +38,23 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{039e7b64-ad9b-4e76-909e-65498e7ba3b4}",
+					"sessionId" : "{2df3d466-cf35-4eee-b4af-852722ec4516}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
 				},
 				{
-					"action" : "renameTab",
-					"title" : "devin.exe: \u26a0\ufe0f Process \"'C:\\Users\\Veerapong\\scoo"
-				},
-				{
-					"action" : "focusPane",
-					"id" : 0
-				},
-				{
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{56710135-d7da-4502-a97f-0572aa18744e}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "PowerShell"
-				},
-				{
-					"action" : "renameTab",
-					"title" : "devin.exe: at learn-english deep-refactor => deep-p"
-				},
-				{
-					"action" : "focusPane",
-					"id" : 0
-				},
-				{
-					"action" : "newTab",
-					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
-					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{d484d7db-34e7-4009-9248-6fb0a1c6a64e}",
+					"sessionId" : "{f5e725cb-cc6d-477e-81ca-8a84f9b3cdf6}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
 				},
 				{
 					"action" : "switchToTab",
-					"index" : 1
+					"index" : 0
 				}
 			]
 		}

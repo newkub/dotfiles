@@ -70,10 +70,6 @@ args = ["mcp-remote", "https://storage.googleapis.com/storage/mcp"]
 command = "bunx"
 args = ["mcp-remote", "https://tasksmcp.googleapis.com/mcp/v1", "--static-oauth-client-info", "{\"client_id\":\"${GOOGLE_TASKS_CLIENT_ID}\",\"client_secret\":\"${GOOGLE_TASKS_CLIENT_SECRET}\"}", "--authorize-param", "access_type=offline", "--authorize-param", "prompt=consent"]
 
-[mcp_servers.geetree]
-command = "geetree"
-args = ["--mcp"]
-
 [mcp_servers.iconify]
 command = "bunx"
 args = ["-y", "iconify-mcp-server"]
