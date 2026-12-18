@@ -22,43 +22,7 @@
 		"{ae88ff30-40f9-5e4a-8662-3842bb586ed1}",
 		"{95ffbe1c-6897-5c3c-8978-f4e9745f6bec}"
 	],
-	"persistedWindowLayouts" :
-	[
-		{
-			"initialPosition" : "-31991,-32000",
-			"initialSize" :
-			{
-				"height" : 784.79998779296875,
-				"width" : 1536
-			},
-			"launchMode" : "maximized",
-			"tabLayout" :
-			[
-				{
-					"action" : "newTab",
-					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
-					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{2df3d466-cf35-4eee-b4af-852722ec4516}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "PowerShell"
-				},
-				{
-					"action" : "newTab",
-					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
-					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{f5e725cb-cc6d-477e-81ca-8a84f9b3cdf6}",
-					"startingDirectory" : "D:\\",
-					"suppressApplicationTitle" : false,
-					"tabTitle" : "PowerShell"
-				},
-				{
-					"action" : "switchToTab",
-					"index" : 0
-				}
-			]
-		}
-	],
-	"settingsHash" : "b3946fec3501f17a-01dd8d3ae4068869",
+	"persistedWindowLayouts" : [],
+	"settingsHash" : "27b031e2aa164eb4-01dd8e7cf8e5428f",
 	"sshFolderGenerated" : false
 }

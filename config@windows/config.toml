@@ -411,6 +411,7 @@ node = "26.13.0"
 "github:rokartur/rscode" = "latest"
 jactionlint = { version = "latest", workflow = "release.yaml" }
 "github:flectar/mail" = "latest"
+opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
 [tools."github:igor-gregori/driveleaf"]
 version = "latest"
 asset_pattern = "Driveleaf_*_x64-portable.exe"
