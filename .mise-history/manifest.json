@@ -303,6 +303,20 @@
       ]
     },
     {
+      "path": "home/.config/autohotkey",
+      "autosave": true,
+      "encrypt": false,
+      "variants": [
+        {
+          "os": [
+            "windows"
+          ],
+          "profile": null,
+          "default": false
+        }
+      ]
+    },
+    {
       "path": "home/.config/broot",
       "autosave": true,
       "encrypt": false,
