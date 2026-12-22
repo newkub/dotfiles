@@ -17,6 +17,7 @@ Keep personal dotfiles consistent — tracked in place by mise `[dotfiles]` (`mi
 
 - Status/diff: `mise dot` status per mise docs
 - Sync: `mise dotfiles` commands per `README.md`
+- Lint: `mise run lint` — repo checks (JSON, links, commands, secrets)
 
 ## Rules
 

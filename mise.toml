@@ -21,3 +21,7 @@ run = "mise run program-export"
 [tasks.restore]
 description = "reinstall programs from ~/.config/machine inventories"
 run = "mise run restore-programs"
+
+[tasks.lint]
+description = "repo lint — JSON validity, doc links/commands, secret scan, structure"
+run = "bun scripts/lint.ts"
