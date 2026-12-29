@@ -23,7 +23,30 @@
 		"{ae88ff30-40f9-5e4a-8662-3842bb586ed1}",
 		"{95ffbe1c-6897-5c3c-8978-f4e9745f6bec}"
 	],
-	"persistedWindowLayouts" : [],
+	"persistedWindowLayouts" :
+	[
+		{
+			"initialPosition" : "-31991,-32000",
+			"initialSize" :
+			{
+				"height" : 784.79998779296875,
+				"width" : 1536
+			},
+			"launchMode" : "maximized",
+			"tabLayout" :
+			[
+				{
+					"action" : "newTab",
+					"commandline" : "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE\" -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\Veerapong\\.config\\mise\\scripts\\dotfiles-daily-backup.ps1\"",
+					"profile" : "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+					"sessionId" : "{dc5102e5-a86e-4517-9e71-f384b8b5bde2}",
+					"startingDirectory" : "D:\\",
+					"suppressApplicationTitle" : false,
+					"tabTitle" : "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE"
+				}
+			]
+		}
+	],
 	"settingsHash" : "4ac4e43be0799330-01dd911f00f0d2fc",
 	"sshFolderGenerated" : false
 }
