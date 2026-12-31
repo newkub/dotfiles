@@ -16,3 +16,6 @@
 #
 # You can remove these comments if you want or leave
 # them for future reference.
+
+# mise shell integration (required for hook-env to run)
+$env.MISE_SHELL = "nu"

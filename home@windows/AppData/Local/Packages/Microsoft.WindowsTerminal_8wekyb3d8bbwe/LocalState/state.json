@@ -26,7 +26,7 @@
 	"persistedWindowLayouts" :
 	[
 		{
-			"initialPosition" : "-31991,-32000",
+			"initialPosition" : "0,-9",
 			"initialSize" :
 			{
 				"height" : 784.79998779296875,
@@ -37,16 +37,42 @@
 			[
 				{
 					"action" : "newTab",
-					"commandline" : "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE\" -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\Veerapong\\.config\\mise\\scripts\\dotfiles-daily-backup.ps1\"",
-					"profile" : "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
-					"sessionId" : "{dc5102e5-a86e-4517-9e71-f384b8b5bde2}",
+					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
+					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
+					"sessionId" : "{676f6b60-10f9-4275-9c3e-0db9cd50983a}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
-					"tabTitle" : "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE"
+					"tabTitle" : "PowerShell"
+				},
+				{
+					"action" : "renameTab",
+					"title" : "devin.exe: D:\\products new-project agents-tui \u0e43\u0e0a\u0e49 zig \u0e40\u0e1a\u0e37\u0e49\u0e2d\u0e07\u0e15\u0e49\u0e19\u0e17\u0e33 uxui \u0e01\u0e48\u0e2d\u0e19 \u0e43\u0e2b\u0e49\u0e21\u0e35 chatinput..."
+				},
+				{
+					"action" : "focusPane",
+					"id" : 0
+				},
+				{
+					"action" : "newTab",
+					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
+					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
+					"sessionId" : "{49ce9bc4-986d-4d46-96f4-dca001cf30fd}",
+					"startingDirectory" : "D:\\",
+					"suppressApplicationTitle" : false,
+					"tabTitle" : "PowerShell"
+				},
+				{
+					"action" : "newTab",
+					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
+					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
+					"sessionId" : "{1fba40b5-95c6-4f05-abc3-5bcbf6032145}",
+					"startingDirectory" : "D:\\",
+					"suppressApplicationTitle" : false,
+					"tabTitle" : "PowerShell"
 				}
 			]
 		}
 	],
-	"settingsHash" : "4ac4e43be0799330-01dd911f00f0d2fc",
+	"settingsHash" : "33eacc7debcd167a-01dd99186bfbf030",
 	"sshFolderGenerated" : false
 }

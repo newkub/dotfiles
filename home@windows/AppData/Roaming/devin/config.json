@@ -35,5 +35,7 @@
   "theme_auto_detect": "always",
   "legacy_terminal": true,
   "process_model": "daemon",
-  "disable_osc": false
+  "disable_osc": false,
+  "permission_mode": "smart",
+  "session_store": "sqlite"
 }

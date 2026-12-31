@@ -331,20 +331,6 @@
       ]
     },
     {
-      "path": "home/.config/browse/settings.json",
-      "autosave": true,
-      "encrypt": false,
-      "variants": [
-        {
-          "os": [
-            "windows"
-          ],
-          "profile": null,
-          "default": false
-        }
-      ]
-    },
-    {
       "path": "home/.config/carapace",
       "autosave": true,
       "encrypt": false,
@@ -601,25 +587,6 @@
           "profile": null,
           "default": false
         }
-      ]
-    },
-    {
-      "path": "home/.config/opencode",
-      "autosave": true,
-      "encrypt": false,
-      "variants": [
-        {
-          "os": [
-            "windows"
-          ],
-          "profile": null,
-          "default": false
-        }
-      ],
-      "exclude": [
-        "service.json",
-        "node_modules",
-        "package-lock.json"
       ]
     },
     {
@@ -1220,20 +1187,6 @@
       "path": "home/.open-web-from-cli.json",
       "autosave": true,
       "encrypt": false,
-      "variants": [
-        {
-          "os": [
-            "windows"
-          ],
-          "profile": null,
-          "default": false
-        }
-      ]
-    },
-    {
-      "path": "home/.opencode.toml",
-      "autosave": true,
-      "encrypt": true,
       "variants": [
         {
           "os": [

@@ -103,22 +103,6 @@
         "iconify-mcp-server"
       ]
     },
-    "linear": {
-      "command": "bunx",
-      "args": [
-        "mcp-remote",
-        "https://mcp.linear.app/mcp"
-      ]
-    },
-    "maestro": {
-      "command": "maestro",
-      "args": [
-        "mcp"
-      ]
-    },
-    "marked": {
-      "url": "https://marked.dev/api/mcp"
-    },
     "mcp-for-blender": {
       "command": "uvx",
       "args": [
@@ -154,14 +138,6 @@
       "args": [
         "-y",
         "playwriter"
-      ]
-    },
-    "probe": {
-      "command": "bunx",
-      "args": [
-        "-y",
-        "@probelabs/probe",
-        "mcp"
       ]
     },
     "rust-mcp-filesystem": {
@@ -216,24 +192,6 @@
     },
     "workos": {
       "url": "https://mcp.workos.com/mcp"
-    },
-    "github-mcp": {
-      "command": "bun",
-      "args": [
-        "D:/harness/mcp/github-mcp/src/main.ts"
-      ]
-    },
-    "harness-mcp": {
-      "command": "bun",
-      "args": [
-        "D:/harness/mcp/harness-mcp/src/main.ts"
-      ]
-    },
-    "wrikka-git-mcp": {
-      "command": "bun",
-      "args": [
-        "D:/harness/mcp/git-mcp/src/main.ts"
-      ]
     },
     "posthog": {
       "url": "https://mcp.posthog.com/mcp"

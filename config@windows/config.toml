@@ -348,7 +348,6 @@ podman = { version = "latest", rename_exe = "podman-remote" }
 "npm:druk" = "latest"
 "npm:knip" = "latest"
 "npm:madge" = "latest"
-"github:trycua/cua" = "latest"
 "npm:tsrs" = "latest"
 grex = "latest"
 "github:pvolok/dekit" = "latest"
@@ -388,7 +387,6 @@ gallery-dl = "latest"
 "github:wainmann/agent-manager" = "latest"
 "github:herdrdev/herdr" = "latest"
 powershell = "latest"
-"npm:@opencode/browse" = "latest"
 "npm:screen-relay" = "latest"
 pitchfork = { version = "latest", workflow = "release.yml@refs/heads/main" }
 kingfisher = "2.20.0"
@@ -410,7 +408,8 @@ node = "26.13.0"
 "github:rokartur/rscode" = "latest"
 jactionlint = { version = "latest", workflow = "release.yaml" }
 "github:flectar/mail" = "latest"
-opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
+"github:tobi/disktree" = "latest"
+"npm:dev" = "latest"
 [tools."github:igor-gregori/driveleaf"]
 version = "latest"
 asset_pattern = "Driveleaf_*_x64-portable.exe"
@@ -479,7 +478,6 @@ recipients = [
 "~/.config/machine" = { mode = "track", variants = [{ os = "windows" }] }
 "~/.config/micro/bindings.json" = { mode = "track", variants = [{ os = "windows" }] }
 "~/.config/mise" = { mode = "track", variants = [{ os = "windows" }] }
-"~/.config/opencode" = { mode = "track", exclude = ["service.json", "node_modules", "package-lock.json"], variants = [{ os = "windows" }] }
 "~/.config/posting" = { mode = "track", variants = [{ os = "windows" }] }
 "~/.config/search" = { mode = "track", variants = [{ os = "windows" }] }
 "~/.config/scoop" = { mode = "track", variants = [{ os = "windows" }] }
@@ -500,7 +498,6 @@ recipients = [
 "~/.kogit.config.ts" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
 "~/.nirc" = { mode = "track", variants = [{ os = "windows" }] }
 "~/.nuxtrc" = { mode = "track", variants = [{ os = "windows" }] }
-"~/.opencode.toml" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
 "~/.open-google-config.json" = { mode = "track", variants = [{ os = "windows" }] }
 "~/.open-web-from-cli.json" = { mode = "track", variants = [{ os = "windows" }] }
 "~/.oxrc" = { mode = "track", variants = [{ os = "windows" }] }
@@ -577,7 +574,6 @@ recipients = [
 "~/AppData/Local/glow/Config/glow.yml" = { mode = "track", variants = [{ os = "windows" }] }
 "~/AppData/Local/GitKrakenCLI/gk.cfg" = { mode = "track", variants = [{ os = "windows" }] }
 "~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Brave Apps" = { mode = "track", variants = [{ os = "windows" }] }
-"~/.config/browse/settings.json" = { mode = "track", variants = [{ os = "windows" }] }
 "~/AppData/Roaming/GitHub CLI" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
 "~/.config/context7/credentials.json" = { mode = "track", encrypt = true, variants = [{ os = "windows" }] }
 
@@ -628,4 +624,26 @@ $lines | Set-Content -Path $ps1 -Encoding utf8
 $bat = Join-Path $desktop 'Restore Terminal Session.bat'
 Set-Content -Path $bat -Encoding ascii -Value "@echo off`r`npwsh -NoProfile -ExecutionPolicy Bypass -File `"$ps1`""
 Write-Host "[save-terminal-session] $($sessions.Count) terminal session(s) -> $bat" -ForegroundColor Green
+'''
+
+[tasks.signup-devin]
+description = "Open Outlook + Devin signup pages in a fresh Chrome profile (skill: /signup-devin)"
+usage = 'arg "<target>" {args="devin|outlook|both"}'
+shell = "pwsh -NoProfile -Command"
+run = '''
+$target = "{{arg(name="target", default="both")}}"
+$urls = @()
+if ($target -in @("both", "outlook")) { $urls += "https://signup.live.com/signup" }
+if ($target -in @("both", "devin"))   { $urls += "https://app.devin.ai/auth/signup" }
+if (-not $urls) { Write-Error "unknown target '$target' - use devin|outlook|both"; exit 1 }
+$chrome = "${env:ProgramFiles}\Google\Chrome\Application\chrome.exe"
+if (Test-Path $chrome) {
+  $profile = Join-Path $env:TEMP "chrome-signup-profile"
+  $argLine = "--user-data-dir=`"$profile`" --no-first-run " + (($urls | ForEach-Object { "`"$_`"" }) -join " ")
+  Start-Process $chrome -ArgumentList $argLine
+  Write-Host "[signup-devin] fresh profile: $profile" -ForegroundColor Green
+} else {
+  foreach ($u in $urls) { Start-Process $u }
+  Write-Host "[signup-devin] Chrome not found - opened in default browser (no profile isolation)" -ForegroundColor Yellow
+}
 '''

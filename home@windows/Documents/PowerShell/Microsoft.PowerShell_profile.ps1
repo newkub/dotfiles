@@ -420,3 +420,54 @@ function notes {
     }
 }
 
+
+# ============================================================================
+# Info shortcuts — git log / unpushed / remote / GitHub release / registry
+# version / disk / memory. Backed by ~/.config/starship/bin/info.sh (bash).
+# ============================================================================
+$script:InfoSh = "$env:USERPROFILE\.config\starship\bin\info.sh"
+
+function global:glog      { bash $script:InfoSh log @args }        # git log graph (glog 50 = 50 entries)
+function global:unpushed  { bash $script:InfoSh unpushed }         # commits not yet pushed
+function global:remote    { bash $script:InfoSh remote }           # origin URL (raw + cleaned)
+function global:rel       { bash $script:InfoSh release }          # latest GitHub release
+function global:pv        { bash $script:InfoSh pkgver }           # registry latest version (npm/crates/pub/go/pypi/packagist)
+function global:pkgver    { pv }
+function global:disk      { bash $script:InfoSh disk }             # free space per drive
+function global:mem       { bash $script:InfoSh mem }              # RAM usage
+function global:sys       { bash $script:InfoSh sys }              # mem + disk
+function global:info      { bash $script:InfoSh }                  # usage / subcommand list
+
+# Interactive info picker — fzf menu of all info.sh actions
+function global:ii {
+    $acts = [ordered]@{
+        'glog — git log graph'              = 'log'
+        'unpushed — commits not pushed'     = 'unpushed'
+        'remote — origin url'               = 'remote'
+        'rel — github latest release'       = 'release'
+        'pv — registry latest version'      = 'pkgver'
+        'fh — file history (pick file)'     = '__filehist__'
+        'disk — free per drive'             = 'disk'
+        'mem — ram usage'                   = 'mem'
+        'sys — cpu + ram + disk'            = 'sys'
+    }
+    $pick = $acts.Keys | fzf --height=40% --layout=reverse --border=sharp --prompt='info> '
+    if (-not $pick) { return }
+    $sub = $acts[$pick]
+    if ($sub -eq '__filehist__') {
+        $f = Select-Fuzzy -Type f -Query '' -Root .
+        if (-not $f) { return }
+        bash $script:InfoSh filehist $f
+    } else {
+        bash $script:InfoSh $sub
+    }
+}
+
+# File history — pick a file (fzf) then show git log --follow
+function global:fh {
+    param([string] $File = '')
+    if (-not $File) { $File = Select-Fuzzy -Type f -Query '' -Root . }
+    if (-not $File) { return }
+    bash $script:InfoSh filehist $File
+}
+function global:cpu { bash $script:InfoSh cpu }

@@ -1,16 +1,17 @@
 command_timeout = 10000
 scan_timeout = 400
 
-format = """\
-${os}${env_var.USER}${env_var.STARSHIP_SHELL}\
-$directory$git_branch$line_break$character"""
+# right edge: shortcut hints (type these in the shell)
+right_format = '[glog·unpushed·remote·rel·pv·fh·ii](fg:bright-black) '
 
-[env_var.USER]
-format = "[$env_value]($style) "
-style = "bold yellow"
+format = """\
+${os}${env_var.STARSHIP_SHELL}\
+$directory$git_branch$git_commit$git_state$git_metrics$git_status$custom$line_break$character"""
+
+# --- base look: dotfiles config (icons, two-line prompt) ---
 
 [env_var.STARSHIP_SHELL]
-format = "[$env_value]($style) "
+format = "[󰆍 $env_value]($style) "
 style = "bold cyan"
 
 [os]
@@ -19,21 +20,47 @@ style = "bold blue"
 disabled = false
 
 [os.symbols]
-Arch = "Arch"
-Linux = "Linux"
-Windows = "Windows"
+Arch = "󰣇 "
+Linux = "󰌽 "
+Windows = "󰖳 "
 
 [directory]
-format = "[$path$read_only]($style) "
+format = "[󰉋 $path$read_only]($style) "
 
 [git_branch]
 format = "[$symbol$branch]($style) "
 symbol = "󰘬 "
 style = "bold purple"
 
+# git status: per-type file counts with colors
 [git_status]
-disabled = true
+format = '([\[$all_status$ahead_behind\]]($style) )'
+style = 'bold red'
+stashed = '[stashed $count](fg:yellow) '
+ahead = '[ahead $count](fg:green) '
+behind = '[behind $count](fg:red) '
+diverged = '[diverged $count](fg:magenta) '
+conflicted = '[conflicts $count](fg:bold_red) '
+deleted = '[deleted $count](fg:red) '
+renamed = '[renamed $count](fg:cyan) '
+modified = '[modified $count](fg:yellow) '
+staged = '[staged $count](fg:green) '
+untracked = '[untracked $count](fg:cyan) '
+typechanged = '[typechanged $count](fg:purple) '
+ignore_submodules = true
 
 # version detection shells out to node via the mise shim (~2.5s per prompt)
 [nodejs]
 disabled = true
+
+# --- additions (default starship modules + custom commands) ---
+
+# merged prompt state in ONE bash spawn: git segment + remote/unpushed + cpu/ram/disk
+# all cache-backed (background refresh) — prompt reads cache files only
+[custom.state]
+command = 'bash "$HOME/.config/starship/bin/state.sh"; exit'
+shell = ['bash']
+when = true
+style = ''
+format = '[$output]($style) '
+description = 'git + system state (cached)'

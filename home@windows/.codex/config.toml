@@ -74,17 +74,6 @@ args = ["mcp-remote", "https://tasksmcp.googleapis.com/mcp/v1", "--static-oauth-
 command = "bunx"
 args = ["-y", "iconify-mcp-server"]
 
-[mcp_servers.linear]
-command = "bunx"
-args = ["mcp-remote", "https://mcp.linear.app/mcp"]
-
-[mcp_servers.maestro]
-command = "maestro"
-args = ["mcp"]
-
-[mcp_servers.marked]
-url = "https://marked.dev/api/mcp"
-
 [mcp_servers.mcp-for-blender]
 command = "uvx"
 args = ["mcp-for-blender"]
@@ -108,10 +97,6 @@ args = ["mcp"]
 [mcp_servers.playwriter]
 command = "bunx"
 args = ["-y", "playwriter"]
-
-[mcp_servers.probe]
-command = "bunx"
-args = ["-y", "@probelabs/probe", "mcp"]
 
 [mcp_servers.rust-mcp-filesystem]
 command = "rust-mcp-filesystem"
@@ -150,18 +135,6 @@ args = ["--python", "3.14", "windows-mcp", "serve"]
 
 [mcp_servers.workos]
 url = "https://mcp.workos.com/mcp"
-
-[mcp_servers.github-mcp]
-command = "bun"
-args = ["D:/harness/mcp/github-mcp/src/main.ts"]
-
-[mcp_servers.harness-mcp]
-command = "bun"
-args = ["D:/harness/mcp/harness-mcp/src/main.ts"]
-
-[mcp_servers.wrikka-git-mcp]
-command = "bun"
-args = ["D:/harness/mcp/git-mcp/src/main.ts"]
 
 [mcp_servers.posthog]
 url = "https://mcp.posthog.com/mcp"

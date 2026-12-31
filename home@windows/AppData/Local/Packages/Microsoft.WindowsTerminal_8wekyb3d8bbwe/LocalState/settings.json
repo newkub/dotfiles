@@ -20,15 +20,22 @@
             "id": "User.openSystemMenu"
         },
         {
+            "command":
+            {
+                "action": "clearBuffer"
+            },
+            "id": "User.clearBuffer"
+        },
+        {
             "command": "tabSearch",
             "id": "User.tabSearch"
         },
         {
             "command":
             {
-                "action": "clearBuffer"
+                "action": "newWindow"
             },
-            "id": "User.clearBuffer"
+            "id": "User.newWindow"
         },
         {
             "command":
@@ -37,13 +44,6 @@
                 "input": "\u001b\r"
             },
             "id": "User.sendInput.8F63D3A9"
-        },
-        {
-            "command":
-            {
-                "action": "newWindow"
-            },
-            "id": "User.newWindow"
         },
         {
             "command":
@@ -87,36 +87,36 @@
     "keybindings":
     [
         {
-            "id": "User.sendInput.8F63D3A9",
-            "keys": "shift+enter"
-        },
-        {
             "id": "User.openSettings.6CD791B",
             "keys": "ctrl+numpad_period"
         },
         {
-            "id": "User.tabSearch",
-            "keys": "ctrl+shift+b"
-        },
-        {
-            "id": "Terminal.CopyToClipboard",
-            "keys": "ctrl+shift+c"
+            "id": "User.sendInput.8F63D3A9",
+            "keys": "shift+enter"
         },
         {
             "id": "User.closeTab.0",
             "keys": "ctrl+w"
         },
         {
-            "id": "User.sendInput.Etx",
-            "keys": "ctrl+c"
+            "id": "Terminal.CopyToClipboard",
+            "keys": "ctrl+shift+c"
+        },
+        {
+            "id": "User.tabSearch",
+            "keys": "ctrl+shift+b"
+        },
+        {
+            "id": "User.clearBuffer",
+            "keys": "ctrl+shift+k"
         },
         {
             "id": "Terminal.PrevTab",
             "keys": "ctrl+shift+tab"
         },
         {
-            "id": "User.clearBuffer",
-            "keys": "ctrl+shift+k"
+            "id": "User.sendInput.Etx",
+            "keys": "ctrl+c"
         },
         {
             "id": "Terminal.PasteFromClipboard",
@@ -317,40 +317,21 @@
                 "name": "Command Prompt"
             },
             {
-                "guid": "{82e7ac4d-0149-5da9-bcec-fe0d82847fe8}",
-                "hidden": false,
-                "name": "PCMClawUbuntu",
-                "source": "Microsoft.WSL"
-            },
-            {
-                "guid": "{1ba6fa1b-b171-523e-ba6a-271b3d809f11}",
-                "hidden": false,
-                "name": "archlinux",
-                "source": "Microsoft.WSL"
-            },
-            {
-                "guid": "{38b83026-9604-52f6-aba1-1e85d554ae52}",
-                "hidden": false,
-                "name": "archlinux",
-                "source": "Microsoft.WSL"
-            },
-            {
-                "guid": "{ae88ff30-40f9-5e4a-8662-3842bb586ed1}",
-                "hidden": false,
-                "name": "podman-machine-default",
-                "source": "Microsoft.WSL"
-            },
-            {
-                "guid": "{95ffbe1c-6897-5c3c-8978-f4e9745f6bec}",
-                "hidden": false,
-                "name": "archlinux",
-                "source": "Microsoft.WSL"
-            },
-            {
                 "guid": "{95a45c5f-6aa1-5f18-b3cb-164c30678122}",
                 "hidden": false,
                 "name": "kiri",
                 "source": "Microsoft.WSL"
+            },
+            {
+                "colorScheme":
+                {
+                    "dark": "Campbell"
+                },
+                "commandline": "C:\\Users\\Veerapong\\scoop\\apps\\nu\\current\\nu.exe",
+                "guid": "{B07F50F8-D209-446F-9F79-A6B98EC464E1}",
+                "hidden": false,
+                "icon": "C:\\Users\\Veerapong\\AppData\\Local\\TerminalIcons\\nushell.png",
+                "name": "Nushell"
             }
         ]
     },
