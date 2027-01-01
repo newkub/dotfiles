@@ -34,8 +34,8 @@ cache_get() {
         text=${text%$'\n'}
         case "$stamp" in ''|*[!0-9]*) stamp=0 ;; esac
     fi
-    # fresh enough -> serve instantly
-    if [[ -n $text && $((now - stamp)) -lt $ttl ]]; then
+    # fresh enough -> serve instantly (cached empty output counts as fresh)
+    if [[ -f $f && $((now - stamp)) -lt $ttl ]]; then
         cache_emit "$text" "$var"; return 0
     fi
     # clear stale locks (>60s)
@@ -49,9 +49,7 @@ cache_get() {
     if (set -o noclobber; printf '%s' "$now" > "$lock") 2>/dev/null; then
         (
             out=$("$@" 2>/dev/null)
-            if [[ -n $out ]]; then
-                { echo "${EPOCHSECONDS:-$(date +%s)}"; printf '%s\n' "$out"; } > "$f"
-            fi
+            { echo "${EPOCHSECONDS:-$(date +%s)}"; printf '%s\n' "$out"; } > "$f"
             rm -f "$lock"
         ) >/dev/null 2>&1 &
     fi

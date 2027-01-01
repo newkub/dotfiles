@@ -1,14 +1,9 @@
 command_timeout = 10000
 scan_timeout = 400
 
-# right edge: shortcut hints (type these in the shell)
-right_format = '[glog·unpushed·remote·rel·pv·fh·ii](fg:bright-black) '
-
 format = """\
 ${os}${env_var.STARSHIP_SHELL}\
-$directory$git_branch$git_commit$git_state$git_metrics$git_status$custom$line_break$character"""
-
-# --- base look: dotfiles config (icons, two-line prompt) ---
+$username$hostname$localip$shlvl$singularity$kubernetes$nats$directory$vcsh$fossil_branch$fossil_metrics${git_branch}$git_commit$git_state$git_metrics$hg_branch$hg_state$pijul_channel$docker_context$package$bun$c$cmake$cobol$cpp$daml$dart$deno$dotnet$elixir$elm$erlang$fennel$fortran$gleam$golang$gradle$haskell$haxe$helm$java$julia$kotlin$lua$maven$mojo$nim$nodejs$ocaml$odin$opa$perl$php$pulumi$purescript$python$quarto$raku$rlang$red$ruby$rust$scala$solidity$swift$terraform$typst$vlang$vagrant$xmake$zig$buf$guix_shell$nix_shell$conda$pixi$meson$spack$memory_usage$aws$gcloud$openstack$azure$direnv$env_var$mise$crystal$sudo$cmd_duration${custom.git_info}$line_break$jobs$battery$status$container$netns$character"""
 
 [env_var.STARSHIP_SHELL]
 format = "[󰆍 $env_value]($style) "
@@ -32,35 +27,22 @@ format = "[$symbol$branch]($style) "
 symbol = "󰘬 "
 style = "bold purple"
 
-# git status: per-type file counts with colors
 [git_status]
-format = '([\[$all_status$ahead_behind\]]($style) )'
-style = 'bold red'
-stashed = '[stashed $count](fg:yellow) '
-ahead = '[ahead $count](fg:green) '
-behind = '[behind $count](fg:red) '
-diverged = '[diverged $count](fg:magenta) '
-conflicted = '[conflicts $count](fg:bold_red) '
-deleted = '[deleted $count](fg:red) '
-renamed = '[renamed $count](fg:cyan) '
-modified = '[modified $count](fg:yellow) '
-staged = '[staged $count](fg:green) '
-untracked = '[untracked $count](fg:cyan) '
-typechanged = '[typechanged $count](fg:purple) '
-ignore_submodules = true
+disabled = true
 
 # version detection shells out to node via the mise shim (~2.5s per prompt)
 [nodejs]
 disabled = true
 
-# --- additions (default starship modules + custom commands) ---
+[cmd_duration]
+format = "[󰔛 $duration]($style) "
+min_time = 2000
+style = "bold yellow"
 
-# merged prompt state in ONE bash spawn: git segment + remote/unpushed + cpu/ram/disk
-# all cache-backed (background refresh) — prompt reads cache files only
-[custom.state]
-command = 'bash "$HOME/.config/starship/bin/state.sh"; exit'
-shell = ['bash']
+[custom.git_info]
+command = '. "$HOME/.config/starship/git-info.sh"'
+shell = ["sh"]
 when = true
-style = ''
-format = '[$output]($style) '
-description = 'git + system state (cached)'
+unsafe_no_escape = true
+format = "$output"
+style = "none"

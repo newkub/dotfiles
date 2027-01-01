@@ -1,4 +1,4 @@
-﻿
+
 Import-Module PSReadLine
 
 
@@ -11,13 +11,19 @@ $env:MISE_INSTALLS_DIR = 'D:\mise'
 $env:DOTNET_TieredPGO = '1'
 $env:DOTNET_TC_QuickJitForLoops = '1'
 
-# mbx (mr-boxington) Cargo shim Ã¢â‚¬â€ must precede mise shims so plain `cargo` uses mbx
+# mbx (mr-boxington) Cargo shim — must precede mise shims so plain `cargo` uses mbx
 $env:Path = "$env:LOCALAPPDATA\mbx\bin;$env:Path"
 
 $script:ProfileCacheDir = Join-Path $env:LOCALAPPDATA 'pwsh-profile-cache'
 if (-not (Test-Path $script:ProfileCacheDir)) {
     New-Item -ItemType Directory -Path $script:ProfileCacheDir -Force | Out-Null
 }
+
+# Compact PATH — per-version D:\mise\<tool>\<ver> dirs bloat PATH past cmd.exe's
+# 8191-char limit; mise shims (…\mise\shims) already resolve every tool.
+$env:Path = (($env:Path -split ';') | Where-Object {
+    $_ -and $_ -notmatch '^D:\\mise\\[^\\]+\\[^\\]+' -and (Test-Path $_)
+} | Group-Object { $_.ToLower() } | ForEach-Object { $_.Group[0] }) -join ';'
 
 # ============================================================================
 # Profile init caching helpers
@@ -115,8 +121,6 @@ function Invoke-Starship-PreCommand {
     }
 }
 
-$script:StarshipInit = $null
-$script:StarshipLoaded = $false
 
 $script:ZoxideInit = $null
 $script:ZoxideLoaded = $false
@@ -135,6 +139,9 @@ if (Test-ProfileCachedCommand -Name 'winget') {
         Import-Module -Name Microsoft.WinGet.CommandNotFound -ErrorAction SilentlyContinue
     }
 }
+
+$script:StarshipInit = $null
+$script:StarshipLoaded = $false
 
 function global:prompt {
     if (-not $script:StarshipLoaded) {
@@ -186,7 +193,7 @@ Set-Alias v bat
 Set-Alias ot hx
 Set-Alias task argus
 
-# Short alias for `mise task run` â€” `t` lists tasks, `t <name>` runs one
+# Short alias for `mise task run` — `t` lists tasks, `t <name>` runs one
 function t { mise task run @args }
 
 # ============================================================================
@@ -376,10 +383,30 @@ function op {
     Start-Process "http://localhost:$port"
 }
 
-function devin {
-    $devinCmd = (Get-Command devin -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
-    if (-not $devinCmd) { Write-Host 'devin not found' -ForegroundColor Red; return }
-    & $devinCmd --permission-mode dangerous @args
+# devin — first run opens a panelled rmux session 'devin':
+#   left = file tree (yazi), right = devin chat.
+#   F11 inside rmux toggles the right pane terminal <-> devin.
+# Later runs attach. Inside rmux (or without rmux) calls devin.exe directly.
+$script:DevinExe = (Get-Command devin -All -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandType -eq 'Application' } |
+    Select-Object -First 1).Source
+$script:DevinUi = "$env:USERPROFILE\.config\rmux\bin\devin-ui.sh"
+function global:devin {
+    if (-not $script:DevinExe) { Write-Host 'devin not found' -ForegroundColor Red; return }
+    if ($env:TMUX -or $env:RMUX -or $env:TMUX_PANE) {
+        & $script:DevinExe --permission-mode dangerous @args
+        return
+    }
+    if ((Get-Command rmux -ErrorAction SilentlyContinue) -and (Test-Path $script:DevinUi)) {
+        # self-heal: a 'devin' session with <2 panes is a broken layout — recreate it
+        $paneCount = @(rmux list-panes -t devin 2>$null).Count
+        if ($paneCount -gt 0 -and $paneCount -lt 2) {
+            rmux kill-session -t devin 2>$null
+        }
+        rmux new-session -A -s devin "bash /c/Users/Veerapong/.config/rmux/bin/devin-ui.sh"
+    } else {
+        & $script:DevinExe --permission-mode dangerous @args
+    }
 }
 
 # ============================================================================
@@ -425,7 +452,8 @@ function notes {
 # Info shortcuts — git log / unpushed / remote / GitHub release / registry
 # version / disk / memory. Backed by ~/.config/starship/bin/info.sh (bash).
 # ============================================================================
-$script:InfoSh = "$env:USERPROFILE\.config\starship\bin\info.sh"
+$script:InfoSh = "$env:USERPROFILE\.config\terminal-start\bin\info.sh"
+if (-not (Test-Path $script:InfoSh)) { $script:InfoSh = "$env:USERPROFILE\.config\starship\bin\info.sh" }
 
 function global:glog      { bash $script:InfoSh log @args }        # git log graph (glog 50 = 50 entries)
 function global:unpushed  { bash $script:InfoSh unpushed }         # commits not yet pushed
@@ -471,3 +499,47 @@ function global:fh {
     bash $script:InfoSh filehist $File
 }
 function global:cpu { bash $script:InfoSh cpu }
+
+# ============================================================================
+# F-key shortcuts — press at an EMPTY prompt to run info actions instantly.
+# F1 picker · F2 glog · F3 unpushed · F4 remote · F5 rel · F6 pv
+# F7 fh · F8 disk · F9 mem · F10 sys
+# ============================================================================
+$script:InfoKeys = [ordered]@{
+    F1 = 'ii';       F2 = 'glog';     F3 = 'unpushed'; F4 = 'remote'
+    F5 = 'rel';      F6 = 'pv';       F7 = 'fh';       F8 = 'disk'
+    F9 = 'mem';      F10 = 'sys'
+}
+foreach ($k in $script:InfoKeys.Keys) {
+    $cmd = $script:InfoKeys[$k]
+    Set-PSReadLineKeyHandler -Key $k -ScriptBlock {
+        $buf = ''; $cur = 0
+        [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$buf, [ref]$cur) | Out-Null
+        if ($buf) { return }
+        [Microsoft.PowerShell.PSConsoleReadLine]::Insert($cmd)
+        [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
+    }.GetNewClosure()
+}
+
+# ============================================================================
+# mux — fzf picker over rmux sessions, attach on pick.
+#   mux          -> pick a session
+#   mux <name>   -> attach directly
+# ============================================================================
+function global:mux {
+    param([string] $Session = '')
+    if (-not $Session) {
+        $sessions = @(rmux list-sessions -F '#{session_name}' 2>$null)
+        if (-not $sessions -or $sessions.Count -eq 0) {
+            $sessions = @(rmux list-sessions 2>$null | ForEach-Object { ($_ -split ':')[0].Trim() } | Where-Object { $_ })
+        }
+        if (-not $sessions -or $sessions.Count -eq 0) { Write-Host 'no rmux sessions'; return }
+        $Session = $sessions | fzf --height=30% --layout=reverse --border=sharp --prompt='mux> '
+        if (-not $Session) { return }
+    }
+    rmux attach -t $Session
+}
+
+
+# Auto-enter rmux disabled — pwsh opens a plain ConsoleHost with the
+# starship prompt. `mux` / `devin` still enter rmux manually when wanted.

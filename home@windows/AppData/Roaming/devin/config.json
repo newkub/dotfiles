@@ -25,7 +25,9 @@
   "mouse_capture": true,
   "unicode_mode": "auto",
   "permissions": {
-    "allow": [],
+    "allow": [
+      "mcp__gcp-tasks__*"
+    ],
     "deny": [
       "npx"
     ],

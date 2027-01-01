@@ -133,6 +133,9 @@
         "mcp"
       ]
     },
+    "orpc": {
+      "url": "https://orpc.dev/mcp"
+    },
     "playwriter": {
       "command": "bunx",
       "args": [

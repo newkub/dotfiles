@@ -11,13 +11,13 @@
 	[
 		"{574e775e-4f2a-5b96-ac1e-a2962a402336}",
 		"{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
-		"{0022853a-6348-5ddb-864a-dde8fa68cd98}",
 		"{95a45c5f-6aa1-5f18-b3cb-164c30678122}",
-		"{82e7ac4d-0149-5da9-bcec-fe0d82847fe8}",
+		"{0022853a-6348-5ddb-864a-dde8fa68cd98}",
 		"{a31a409b-7cba-5b36-8b3e-932aae9f58f2}",
-		"{1ba6fa1b-b171-523e-ba6a-271b3d809f11}",
-		"{01cfc039-6a5f-5e6e-a5b9-6d3e20cbcdb2}",
+		"{82e7ac4d-0149-5da9-bcec-fe0d82847fe8}",
 		"{f7f61e60-d3bb-55d1-a9e4-bbccf4b32615}",
+		"{01cfc039-6a5f-5e6e-a5b9-6d3e20cbcdb2}",
+		"{1ba6fa1b-b171-523e-ba6a-271b3d809f11}",
 		"{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
 		"{38b83026-9604-52f6-aba1-1e85d554ae52}",
 		"{ae88ff30-40f9-5e4a-8662-3842bb586ed1}",
@@ -39,14 +39,23 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{676f6b60-10f9-4275-9c3e-0db9cd50983a}",
+					"sessionId" : "{eb3fa839-d784-4564-b7ba-8cf4d1786477}",
+					"startingDirectory" : "D:\\",
+					"suppressApplicationTitle" : false,
+					"tabTitle" : "PowerShell"
+				},
+				{
+					"action" : "newTab",
+					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
+					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
+					"sessionId" : "{c23b87ef-db56-4935-82dc-28583c7ec5a7}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
 				},
 				{
 					"action" : "renameTab",
-					"title" : "devin.exe: D:\\products new-project agents-tui \u0e43\u0e0a\u0e49 zig \u0e40\u0e1a\u0e37\u0e49\u0e2d\u0e07\u0e15\u0e49\u0e19\u0e17\u0e33 uxui \u0e01\u0e48\u0e2d\u0e19 \u0e43\u0e2b\u0e49\u0e21\u0e35 chatinput..."
+					"title" : "devin.exe: Starship config compact CPU RAM disk remain format"
 				},
 				{
 					"action" : "focusPane",
@@ -56,7 +65,7 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{49ce9bc4-986d-4d46-96f4-dca001cf30fd}",
+					"sessionId" : "{96580576-777c-4f21-8423-2b1c962a2d84}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
@@ -65,10 +74,14 @@
 					"action" : "newTab",
 					"commandline" : "D:\\mise\\powershell\\latest\\pwsh.exe",
 					"profile" : "{b4a95234-138c-404c-b4fd-66b4da800607}",
-					"sessionId" : "{1fba40b5-95c6-4f05-abc3-5bcbf6032145}",
+					"sessionId" : "{2f48d293-c1d5-473c-a3dd-9328ec874ece}",
 					"startingDirectory" : "D:\\",
 					"suppressApplicationTitle" : false,
 					"tabTitle" : "PowerShell"
+				},
+				{
+					"action" : "switchToTab",
+					"index" : 1
 				}
 			]
 		}

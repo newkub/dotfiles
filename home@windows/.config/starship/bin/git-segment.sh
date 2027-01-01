@@ -133,15 +133,15 @@ render() {
     fi
 
     if [ -n "$rel" ]; then
-        t="${esc}[1;36m󰜘${esc}[0m $(short_rel "$rel")"
+        t="${esc}[1;36mcommit $(short_rel "$rel")${esc}[0m"
     fi
     if [ -n "$push" ]; then
-        [ -n "$t" ] && t+="  "
-        t+="${esc}[1;35m󰕒${esc}[0m ${push}"
+        [ -n "$t" ] && t+=" · "
+        t+="${esc}[1;35mpush ${push}${esc}[0m"
     fi
     if [ "$dirty" -gt 0 ]; then
-        [ -n "$t" ] && t+="  "
-        t+="${esc}[1;33m󰏫${esc}[0m ${dirty}"
+        [ -n "$t" ] && t+=" · "
+        t+="${esc}[1;33mdirty ${dirty}${esc}[0m"
     fi
 
     printf '%s\n%s\n%s' "${EPOCHSECONDS:-$(date +%s)}" "$upfile" "$t" > "$cache"

@@ -94,6 +94,9 @@ args = ["mcp"]
 command = "C:/Users/Veerapong/AppData/Local/Programs/Openscreen/Openscreen.exe"
 args = ["mcp"]
 
+[mcp_servers.orpc]
+url = "https://orpc.dev/mcp"
+
 [mcp_servers.playwriter]
 command = "bunx"
 args = ["-y", "playwriter"]
